@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COD Private Room — ကစားသမား ကျပန်းရွေးချယ်စနစ်</title>
+  <title>COD Private Room — Pro Squad &amp; Lore Manager</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --panel: #131822;
-      --panel-2: #1a2130;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #080a0f;
+      --panel: #111622;
+      --panel-2: #182032;
+      --panel-3: #1f2940;
+      --border: rgba(255, 255, 255, 0.09);
       --text: #f3f6fb;
       --muted: #94a3b8;
       --accent: #f59e0b;
-      --accent-2: #38bdf8;
-      --danger: #ef4444;
+      --group-a: #38bdf8;
+      --group-b: #fb7185;
       --success: #22c55e;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; }
@@ -24,16 +26,16 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.12), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.1), transparent 40%),
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 5%, rgba(251, 113, 133, 0.12), transparent 42%),
         var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      padding: 20px;
+      padding: 18px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -43,7 +45,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
@@ -54,38 +56,36 @@
       gap: 12px;
     }
 
-    .tag {
-      background: rgba(245, 158, 11, 0.15);
+    .badge-pro {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 113, 133, 0.2));
       color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 4px 10px;
-      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 5px 10px;
+      border-radius: 7px;
       font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.06em;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: 0.02em;
+      font-size: 1.35rem;
     }
 
     .sub {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       margin-top: 2px;
     }
 
-    .grid {
+    .main-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 18px;
     }
 
-    @media (max-width: 780px) {
-      .grid {
+    @media (max-width: 900px) {
+      .main-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -94,189 +94,278 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
     }
 
-    .card h2 {
-      margin: 0 0 14px;
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-title h2 {
+      margin: 0;
       font-size: 0.95rem;
       color: var(--muted);
-      letter-spacing: 0.04em;
     }
 
-    /* Spotlight Stage */
-    .stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 20px 14px;
-      background: linear-gradient(180deg, rgba(26, 33, 48, 0.85), rgba(15, 19, 28, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 16px;
-      min-height: 270px;
-      justify-content: center;
-    }
-
-    .avatar-ring {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      margin-bottom: 14px;
-      box-shadow: 0 0 28px rgba(245, 158, 11, 0.25);
-      transition: transform 0.2s ease;
-    }
-
-    .avatar-ring.pulse {
-      transform: scale(1.06);
-      box-shadow: 0 0 36px rgba(245, 158, 11, 0.5);
-    }
-
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      background: #0f131c;
-      display: block;
-    }
-
-    .picked-label {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .picked-name {
-      font-size: 1.7rem;
-      font-weight: 800;
-      margin: 0;
-    }
-
-    .picked-role {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-
-    .controls {
+    /* Controls */
+    .control-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     button {
       font-family: inherit;
       border: none;
       border-radius: 9px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
 
-    button:active {
-      transform: scale(0.97);
-    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-pick {
+    .btn-primary {
       background: var(--accent);
-      color: #0b0e14;
-      font-size: 1rem;
-      padding: 12px 22px;
-      flex: 1;
+      color: #080a0f;
+      font-size: 0.95rem;
+      flex: 1.3;
       min-width: 170px;
     }
+    .btn-primary:hover:not(:disabled) { background: #fbbf24; }
 
-    .btn-pick:hover:not(:disabled) {
-      background: #fbbf24;
+    .btn-balance {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--group-a);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 0.9rem;
+      flex: 1.2;
+      min-width: 165px;
     }
+    .btn-balance:hover:not(:disabled) { background: rgba(56, 189, 248, 0.25); }
 
     .btn-secondary {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--panel-3); }
+
+    .btn-win-a {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--group-a);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 0.82rem;
+      padding: 7px 12px;
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: #242e42;
+    .btn-win-b {
+      background: rgba(251, 113, 133, 0.15);
+      color: var(--group-b);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      font-size: 0.82rem;
+      padding: 7px 12px;
     }
 
     .btn-danger {
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 6px 10px;
-      font-size: 0.8rem;
+      padding: 5px 9px;
+      font-size: 0.78rem;
     }
 
-    .toggle-row {
-      margin-top: 12px;
+    /* Teams Grid */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .teams-grid { grid-template-columns: 1fr; }
+    }
+
+    .team-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 240px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .team-box.a { border-top: 3px solid var(--group-a); }
+    .team-box.b { border-top: 3px solid var(--group-b); }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .team-title.a { color: var(--group-a); font-weight: 800; font-size: 1.05rem; }
+    .team-title.b { color: var(--group-b); font-weight: 800; font-size: 1.05rem; }
+
+    .team-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .member-list {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .member-card {
+      background: rgba(8, 10, 15, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .member-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .member-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.86rem;
-      color: var(--muted);
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      gap: 8px;
     }
 
-    .toggle-row label {
+    .member-left {
       display: flex;
       align-items: center;
-      gap: 8px;
-      cursor: pointer;
+      gap: 10px;
+      min-width: 0;
     }
 
-    /* Form & Roster */
+    .member-left img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .member-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .skill-pill {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .member-lore-preview {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 36px 10px;
+    }
+
+    /* Form */
     .form-grid {
       display: grid;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     input[type="text"],
-    input[type="url"] {
+    input[type="url"],
+    textarea,
+    select {
       width: 100%;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
-    input:focus {
+    textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    input:focus, textarea:focus, select:focus {
       outline: none;
-      border-color: var(--accent-2);
+      border-color: var(--accent);
     }
 
-    .file-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .range-wrap {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
       font-size: 0.84rem;
+    }
+
+    .range-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
       color: var(--muted);
     }
 
-    .roster {
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .roster-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -285,245 +374,628 @@
       padding-right: 4px;
     }
 
-    .player-item {
+    .roster-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
     }
 
-    .player-item.active-pick {
-      border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.1);
-    }
-
-    .player-left {
+    .roster-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
+      cursor: pointer;
     }
 
-    .player-left img {
-      width: 40px;
-      height: 40px;
+    .roster-left img {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
-      background: #0f131c;
       flex-shrink: 0;
     }
 
-    .player-name {
+    .roster-title {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .player-sub {
-      font-size: 0.76rem;
+    .roster-stats {
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .history {
-      margin-top: 14px;
-      font-size: 0.82rem;
-      color: var(--muted);
+    /* Match Log */
+    .history-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    .chips {
+    .history-list {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 8px;
+      max-height: 150px;
+      overflow-y: auto;
     }
 
-    .chip {
+    .history-item {
+      font-size: 0.8rem;
       background: var(--panel-2);
       border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
     }
+
+    /* Modal for Lore / Edit */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .modal img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .modal h3 { margin: 4px 0; font-size: 1.3rem; }
+    .modal .role-tag { color: var(--accent); font-size: 0.85rem; font-weight: 700; }
+    .modal .lore-full {
+      margin: 14px 0;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      text-align: left;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--panel-2);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .stat-val { font-weight: 800; font-size: 1.05rem; color: var(--group-a); }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <span class="tag">Private Room</span>
+        <span class="badge-pro">COD PRIVATE ROOM</span>
         <div>
-          <h1>COD အဖွဲ့သား ကျပန်းရွေးချယ်စနစ်</h1>
-          <div class="sub">ဒီညပွဲအတွက် ကစားသမား နာမည်နှင့် ဓာတ်ပုံဖြင့် ကျပန်းရွေးချယ်ပါ</div>
+          <h1>အဖွဲ့ခွဲစနစ်၊ စကေးနှင့် ကစားသမား ရာဇဝင်</h1>
+          <div class="sub">ကျပန်း (Random) သို့မဟုတ် စကေးမျှတ (Skill Balanced) စနစ်ဖြင့် Group A &amp; B ခွဲပါ</div>
         </div>
       </div>
-      <div class="sub" id="countLabel">ကစားသမား ၀ ဦး</div>
+      <div class="sub" id="totalLabel">စုစုပေါင်း ၀ ဦး</div>
     </header>
 
-    <div class="grid">
-      <!-- Left: Randomizer Stage -->
+    <div class="main-grid">
+      <!-- Left: Teams & Match History -->
       <section class="card">
-        <h2>ရွေးချယ်ခံရသူ မျက်နှာပြင်</h2>
+        <div class="card-title">
+          <h2>အဖွဲ့ခွဲ ရလဒ် (ကစားသမားကတ်ကို နှိပ်၍ ရာဇဝင်ကြည့်နိုင်သည်)</h2>
+          <button class="btn-secondary" id="copyResultBtn" type="button">📋 Chat ပို့ရန် Copy ကူးမည်</button>
+        </div>
 
-        <div class="stage">
-          <div class="avatar-ring" id="avatarRing">
-            <img id="spotlightImg" src="" alt="ရွေးချယ်ထားသော ကစားသမား" />
+        <div class="control-bar">
+          <button class="btn-primary" id="randomSplitBtn" type="button">🎲 ကျပန်း (Random) ခွဲမည်</button>
+          <button class="btn-balance" id="balancedSplitBtn" type="button">⚖️ စကေးမျှတအောင် ခွဲမည်</button>
+          <button class="btn-secondary" id="clearTeamsBtn" type="button">ရှင်းလင်းမည်</button>
+        </div>
+
+        <div class="teams-grid">
+          <div class="team-box a">
+            <div>
+              <div class="team-header">
+                <span class="team-title a">GROUP A</span>
+                <span class="team-meta" id="metaA">0 ဦး • စကေး 0</span>
+              </div>
+              <div class="member-list" id="listA">
+                <div class="empty-msg">ခလုတ်နှိပ်ပြီး အဖွဲ့ခွဲပါ</div>
+              </div>
+            </div>
+            <button class="btn-win-a" id="winABtn" type="button" disabled>🏆 ဒီပွဲ Group A နိုင်သည် (မှတ်မည်)</button>
           </div>
-          <div class="picked-label" id="pickedLabel">အဆင်သင့်</div>
-          <div class="picked-name" id="spotlightName">ကစားသမား ရွေးရန် နှိပ်ပါ</div>
-          <div class="picked-role" id="spotlightSub">မဲနှိုက်ရန် စောင့်ဆိုင်းနေသည်...</div>
+
+          <div class="team-box b">
+            <div>
+              <div class="team-header">
+                <span class="team-title b">GROUP B</span>
+                <span class="team-meta" id="metaB">0 ဦး • စကေး 0</span>
+              </div>
+              <div class="member-list" id="listB">
+                <div class="empty-msg">ခလုတ်နှိပ်ပြီး အဖွဲ့ခွဲပါ</div>
+              </div>
+            </div>
+            <button class="btn-win-b" id="winBBtn" type="button" disabled>🏆 ဒီပွဲ Group B နိုင်သည် (မှတ်မည်)</button>
+          </div>
         </div>
 
-        <div class="controls">
-          <button class="btn-pick" id="pickBtn" type="button">🎲 ကျပန်း ရွေးချယ်မည်</button>
-          <button class="btn-secondary" id="resetHistoryBtn" type="button">မှတ်တမ်း ပြန်စမည်</button>
-        </div>
-
-        <div class="toggle-row">
-          <label>
-            <input type="checkbox" id="noRepeatToggle" checked />
-            အားလုံး တစ်ပတ်ပြည့်သည်အထိ ထပ်မရွေးပါနှင့်
-          </label>
-          <span id="poolStatus"></span>
-        </div>
-
-        <div class="history">
-          <div>မကြာသေးမီက ရွေးချယ်ခံရသူများ -</div>
-          <div class="chips" id="historyChips"></div>
+        <div class="history-box">
+          <div class="card-title" style="margin-bottom: 6px;">
+            <h2>ပွဲစဉ် ရာဇဝင် မှတ်တမ်း (Match History)</h2>
+            <button class="btn-secondary" id="clearHistoryBtn" type="button" style="padding: 4px 10px; font-size: 0.76rem;">မှတ်တမ်းဖျက်မည်</button>
+          </div>
+          <div class="history-list" id="matchHistoryList"></div>
         </div>
       </section>
 
-      <!-- Right: Add & Manage Players -->
+      <!-- Right: Add Player with Photo, Skill & Lore -->
       <section class="card">
-        <h2>အဖွဲ့သား စာရင်း</h2>
+        <div class="card-title">
+          <h2>ကစားသမား အသစ်ထည့်ရန်</h2>
+        </div>
 
         <form class="form-grid" id="addForm">
-          <input type="text" id="nameInput" placeholder="ကစားသမား နာမည် (ဥပမာ - Ghost, Viper, Shadow)" required />
-          <input type="text" id="tagInput" placeholder="အခန်းကဏ္ဍ / မှတ်ချက် (ဥပမာ - Sniper, Rusher)" />
-          <input type="url" id="photoUrlInput" placeholder="ဓာတ်ပုံ Link (မထည့်လည်း ရသည်၊ အောက်မှ ဖိုင်တင်နိုင်သည်)" />
-          <div class="file-row">
-            <input type="file" id="photoFileInput" accept="image/*" />
+          <input type="text" id="nameInput" placeholder="ကစားသမား နာမည် (ဥပမာ - Ghost, Viper)" required />
+
+          <div class="row-2">
+            <input type="text" id="roleInput" placeholder="Role (ဥပမာ - Sniper)" />
+            <input type="text" id="weaponInput" placeholder="လက်စွဲသေနတ် (ဥပမာ - DL Q33)" />
           </div>
-          <button class="btn-secondary" type="submit">+ အဖွဲ့ထဲသို့ ထည့်မည်</button>
+
+          <div class="range-wrap">
+            <div class="range-top">
+              <span>စကေး အဆင့် (Skill Rating)</span>
+              <strong id="skillValueLabel" style="color: var(--accent);">5 / 10</strong>
+            </div>
+            <input type="range" id="skillInput" min="1" max="10" value="5" />
+          </div>
+
+          <textarea id="loreInput" placeholder="ကစားသမား ရာဇဝင် / မှတ်ချက် (ဥပမာ - ညတိုင်း 1v5 clutch နိုင်သူ၊ Rush ထိုးရင် အမြဲအရင်ကျသူ...)"></textarea>
+
+          <input type="url" id="photoUrlInput" placeholder="ဓာတ်ပုံ Link (မထည့်လည်း ရသည်)" />
+          <input type="file" id="photoFileInput" accept="image/*" />
+
+          <button class="btn-primary" type="submit" style="width: 100%;">+ အဖွဲ့စာရင်းထဲ ထည့်မည်</button>
         </form>
 
-        <div class="roster" id="rosterList"></div>
+        <div class="card-title" style="margin-top: 10px;">
+          <h2>အဖွဲ့သား စာရင်း (နှိပ်၍ ရာဇဝင်ကြည့်ပါ)</h2>
+        </div>
+        <div class="roster-list" id="rosterList"></div>
       </section>
     </div>
   </div>
 
+  <!-- Player Lore Modal -->
+  <div class="modal-backdrop" id="loreModal">
+    <div class="modal">
+      <img id="modalImg" src="" alt="Player" />
+      <h3 id="modalName">Player Name</h3>
+      <div class="role-tag" id="modalRole">Role • Weapon</div>
+
+      <div class="lore-full" id="modalLore">ရာဇဝင် မရှိသေးပါ။</div>
+
+      <div class="modal-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="modalSkill">5/10</div>
+          <div class="stat-lbl">စကေး (Skill)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="modalWins">0</div>
+          <div class="stat-lbl">အနိုင်ရပွဲ</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="modalGames">0</div>
+          <div class="stat-lbl">စုစုပေါင်းပွဲ</div>
+        </div>
+      </div>
+
+      <button class="btn-secondary" id="closeModalBtn" type="button" style="width: 100%;">ပိတ်မည်</button>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = 'cod_private_room_roster_v1';
+    const PLAYERS_KEY = 'cod_pro_players_v2';
+    const HISTORY_KEY = 'cod_pro_history_v2';
 
     function makeDefaultAvatar(label) {
       const initials = (label || '?').trim().slice(0, 2).toUpperCase();
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
         <rect width="160" height="160" fill="#1e293b"/>
-        <circle cx="80" cy="80" r="72" fill="none" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.45"/>
+        <circle cx="80" cy="80" r="72" fill="none" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.5"/>
         <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="48" font-weight="700">${initials}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    const defaultPlayers = [
-      { id: crypto.randomUUID(), name: 'Player 1', role: 'Entry / Rusher', photo: makeDefaultAvatar('P1') },
-      { id: crypto.randomUUID(), name: 'Player 2', role: 'Sniper / Overmatch', photo: makeDefaultAvatar('P2') },
-      { id: crypto.randomUUID(), name: 'Player 3', role: 'Support / Flex', photo: makeDefaultAvatar('P3') },
-      { id: crypto.randomUUID(), name: 'Player 4', role: 'Anchor / Objective', photo: makeDefaultAvatar('P4') }
+    const samplePlayers = [
+      {
+        id: crypto.randomUUID(),
+        name: 'Ghost_MM',
+        role: 'Sniper',
+        weapon: 'DL Q33',
+        skill: 8,
+        lore: 'အဝေးကနေ တစ်ချက်တည်း ခေါင်းဖြတ်တတ်သူ။ ညနက်လေ လက်စွမ်းပိုပြလေ ဖြစ်သည်။',
+        photo: makeDefaultAvatar('GM'),
+        wins: 0,
+        games: 0
+      },
+      {
+        id: crypto.randomUUID(),
+        name: 'Viper_Rush',
+        role: 'Entry / Rusher',
+        weapon: 'QQ9',
+        skill: 7,
+        lore: 'ဗုံးမထောင်ခင် ရန်သူစခန်းထဲ အရင်ပြေးဝင်တတ်သူ။ အနိုင်ရရင် MVP၊ ရှုံးရင် အရင်ဆုံးကျသူ။',
+        photo: makeDefaultAvatar('VR'),
+        wins: 0,
+        games: 0
+      },
+      {
+        id: crypto.randomUUID(),
+        name: 'Shadow_99',
+        role: 'Support / Flex',
+        weapon: 'AK117',
+        skill: 6,
+        lore: 'အဖွဲ့သားတွေ နောက်ကနေ Smoke ပစ်ပြီး အမြဲကာကွယ်ပေးတတ်တဲ့ စိတ်ချရသူ။',
+        photo: makeDefaultAvatar('S9'),
+        wins: 0,
+        games: 0
+      },
+      {
+        id: crypto.randomUUID(),
+        name: 'Tank_Boy',
+        role: 'Anchor',
+        weapon: 'Holger 26',
+        skill: 5,
+        lore: 'Point ထဲမှာ ကျောက်ချသလို ထိုင်စောင့်တတ်သူ။ ဘယ်သူလာလာ မလွှတ်ပေးတတ်။',
+        photo: makeDefaultAvatar('TB'),
+        wins: 0,
+        games: 0
+      },
+      {
+        id: crypto.randomUUID(),
+        name: 'Lucky_Noob',
+        role: 'Wildcard',
+        weapon: 'Any Gun',
+        skill: 4,
+        lore: 'မထင်မှတ်ဘဲ 1v3 clutch နိုင်သွားတတ်သလို ကိုယ့်ဗုံးကိုယ်ပြန်နင်းမိတတ်သူ။',
+        photo: makeDefaultAvatar('LN'),
+        wins: 0,
+        games: 0
+      }
     ];
 
-    let players = loadPlayers();
-    let pickedIdsInCycle = [];
-    let recentHistory = [];
-    let currentPickedId = null;
-    let isSpinning = false;
+    let players = loadJson(PLAYERS_KEY, samplePlayers);
+    let matchHistory = loadJson(HISTORY_KEY, []);
+    let groupA = [];
+    let groupB = [];
+    let matchRecorded = false;
 
+    const totalLabel = document.getElementById('totalLabel');
+    const randomSplitBtn = document.getElementById('randomSplitBtn');
+    const balancedSplitBtn = document.getElementById('balancedSplitBtn');
+    const clearTeamsBtn = document.getElementById('clearTeamsBtn');
+    const copyResultBtn = document.getElementById('copyResultBtn');
+    const winABtn = document.getElementById('winABtn');
+    const winBBtn = document.getElementById('winBBtn');
+    const listA = document.getElementById('listA');
+    const listB = document.getElementById('listB');
+    const metaA = document.getElementById('metaA');
+    const metaB = document.getElementById('metaB');
+    const matchHistoryList = document.getElementById('matchHistoryList');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+    const addForm = document.getElementById('addForm');
     const nameInput = document.getElementById('nameInput');
-    const tagInput = document.getElementById('tagInput');
+    const roleInput = document.getElementById('roleInput');
+    const weaponInput = document.getElementById('weaponInput');
+    const skillInput = document.getElementById('skillInput');
+    const skillValueLabel = document.getElementById('skillValueLabel');
+    const loreInput = document.getElementById('loreInput');
     const photoUrlInput = document.getElementById('photoUrlInput');
     const photoFileInput = document.getElementById('photoFileInput');
-    const addForm = document.getElementById('addForm');
     const rosterList = document.getElementById('rosterList');
-    const countLabel = document.getElementById('countLabel');
-    const pickBtn = document.getElementById('pickBtn');
-    const resetHistoryBtn = document.getElementById('resetHistoryBtn');
-    const noRepeatToggle = document.getElementById('noRepeatToggle');
-    const poolStatus = document.getElementById('poolStatus');
-    const historyChips = document.getElementById('historyChips');
 
-    const spotlightImg = document.getElementById('spotlightImg');
-    const spotlightName = document.getElementById('spotlightName');
-    const spotlightSub = document.getElementById('spotlightSub');
-    const pickedLabel = document.getElementById('pickedLabel');
-    const avatarRing = document.getElementById('avatarRing');
+    const loreModal = document.getElementById('loreModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
 
-    function loadPlayers() {
+    function loadJson(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultPlayers;
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : defaultPlayers;
+        return Array.isArray(parsed) ? parsed : fallback;
       } catch {
-        return defaultPlayers;
+        return fallback;
       }
     }
 
-    function savePlayers() {
+    function saveData() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+        localStorage.setItem(PLAYERS_KEY, JSON.stringify(players));
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(matchHistory));
       } catch {
-        // Ignore storage quota errors if large images are uploaded
+        alert('ပုံဖိုင်ဆိုဒ် ကြီးလွန်းသဖြင့် သိမ်းဆည်းရန် နေရာမလုံလောက်ပါ။');
       }
     }
 
-    function readFileAsDataUrl(file) {
+    // Compress uploaded image so localStorage never overflows
+    function compressImageFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const size = 180;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    function setSpotlight(player, labelText = 'ရွေးချယ်ခံရသူ') {
-      if (!player) {
-        spotlightImg.src = makeDefaultAvatar('?');
-        spotlightName.textContent = 'အဖွဲ့ထဲတွင် ကစားသမား မရှိပါ';
-        spotlightSub.textContent = 'စတင်ရန် ညာဘက်တွင် ကစားသမား ထည့်ပါ';
-        pickedLabel.textContent = 'စာရင်းလွတ်';
-        return;
-      }
-      spotlightImg.src = player.photo || makeDefaultAvatar(player.name);
-      spotlightImg.onerror = () => {
-        spotlightImg.src = makeDefaultAvatar(player.name);
-      };
-      spotlightName.textContent = player.name;
-      spotlightSub.textContent = player.role || 'Private Room အဖွဲ့သား';
-      pickedLabel.textContent = labelText;
+    function openPlayerModal(player) {
+      document.getElementById('modalImg').src = player.photo || makeDefaultAvatar(player.name);
+      document.getElementById('modalName').textContent = player.name;
+      const roleParts = [player.role, player.weapon].filter(Boolean);
+      document.getElementById('modalRole').textContent = roleParts.length ? roleParts.join(' • ') : 'Private Room Squad';
+      document.getElementById('modalLore').textContent = player.lore || 'ဒီကစားသမားအတွက် ရာဇဝင် မှတ်ချက် မရေးရသေးပါ။';
+      document.getElementById('modalSkill').textContent = `${player.skill || 5}/10`;
+      document.getElementById('modalWins').textContent = player.wins || 0;
+      document.getElementById('modalGames').textContent = player.games || 0;
+      loreModal.classList.add('open');
     }
 
-    function render() {
-      countLabel.textContent = `ကစားသမား ${players.length} ဦး`;
-      pickBtn.disabled = isSpinning || players.length === 0;
+    closeModalBtn.addEventListener('click', () => loreModal.classList.remove('open'));
+    loreModal.addEventListener('click', (e) => {
+      if (e.target === loreModal) loreModal.classList.remove('open');
+    });
 
-      const remaining = players.filter(p => !pickedIdsInCycle.includes(p.id));
-      poolStatus.textContent = noRepeatToggle.checked
-        ? `ဒီတစ်ပတ်အတွက် ${remaining.length} ဦး ကျန်သေးသည်`
-        : 'အားလုံး ရွေးချယ်နိုင်သည်';
+    skillInput.addEventListener('input', () => {
+      skillValueLabel.textContent = `${skillInput.value} / 10`;
+    });
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Pure Random Split (e.g., 5 players -> 3 in A, 2 in B)
+    function splitRandom() {
+      const shuffled = shuffle(players);
+      const sizeA = Math.ceil(shuffled.length / 2);
+      groupA = shuffled.slice(0, sizeA);
+      groupB = shuffled.slice(sizeA);
+      matchRecorded = false;
+      renderTeams();
+    }
+
+    // Skill-Balanced Split (tries multiple random combinations and picks closest total skill)
+    function splitBalanced() {
+      const sizeA = Math.ceil(players.length / 2);
+      let bestA = [];
+      let bestB = [];
+      let smallestDiff = Infinity;
+
+      for (let attempt = 0; attempt < 60; attempt++) {
+        const candidate = shuffle(players);
+        const candA = candidate.slice(0, sizeA);
+        const candB = candidate.slice(sizeA);
+        const sumA = candA.reduce((acc, p) => acc + (Number(p.skill) || 5), 0);
+        const sumB = candB.reduce((acc, p) => acc + (Number(p.skill) || 5), 0);
+        const diff = Math.abs(sumA - sumB);
+
+        if (diff < smallestDiff) {
+          smallestDiff = diff;
+          bestA = candA;
+          bestB = candB;
+        }
+      }
+
+      groupA = bestA;
+      groupB = bestB;
+      matchRecorded = false;
+      renderTeams();
+    }
+
+    function buildMemberCard(p) {
+      const card = document.createElement('div');
+      card.className = 'member-card';
+      card.addEventListener('click', () => openPlayerModal(p));
+
+      const top = document.createElement('div');
+      top.className = 'member-top';
+
+      const left = document.createElement('div');
+      left.className = 'member-left';
+
+      const img = document.createElement('img');
+      img.src = p.photo || makeDefaultAvatar(p.name);
+      img.alt = p.name;
+      img.onerror = () => { img.src = makeDefaultAvatar(p.name); };
+
+      const info = document.createElement('div');
+      const nameEl = document.createElement('div');
+      nameEl.className = 'member-name';
+      nameEl.textContent = p.name;
+
+      const subEl = document.createElement('div');
+      subEl.className = 'member-sub';
+      subEl.textContent = [p.role, p.weapon].filter(Boolean).join(' • ') || 'Squad Member';
+
+      info.appendChild(nameEl);
+      info.appendChild(subEl);
+      left.appendChild(img);
+      left.appendChild(info);
+
+      const skillPill = document.createElement('span');
+      skillPill.className = 'skill-pill';
+      skillPill.textContent = `⭐ ${p.skill || 5}`;
+
+      top.appendChild(left);
+      top.appendChild(skillPill);
+      card.appendChild(top);
+
+      if (p.lore) {
+        const loreDiv = document.createElement('div');
+        loreDiv.className = 'member-lore-preview';
+        loreDiv.textContent = `📜 ${p.lore}`;
+        card.appendChild(loreDiv);
+      }
+
+      return card;
+    }
+
+    function renderTeams() {
+      const sumA = groupA.reduce((s, p) => s + (Number(p.skill) || 5), 0);
+      const sumB = groupB.reduce((s, p) => s + (Number(p.skill) || 5), 0);
+
+      metaA.textContent = `${groupA.length} ဦး • စကေး ${sumA}`;
+      metaB.textContent = `${groupB.length} ဦး • စကေး ${sumB}`;
+
+      listA.innerHTML = '';
+      listB.innerHTML = '';
+
+      const hasTeams = groupA.length > 0 || groupB.length > 0;
+      winABtn.disabled = !hasTeams || matchRecorded;
+      winBBtn.disabled = !hasTeams || matchRecorded;
+
+      if (!hasTeams) {
+        listA.innerHTML = '<div class="empty-msg">ခလုတ်နှိပ်ပြီး အဖွဲ့ခွဲပါ</div>';
+        listB.innerHTML = '<div class="empty-msg">ခလုတ်နှိပ်ပြီး အဖွဲ့ခွဲပါ</div>';
+        return;
+      }
+
+      groupA.forEach(p => listA.appendChild(buildMemberCard(p)));
+      groupB.forEach(p => listB.appendChild(buildMemberCard(p)));
+    }
+
+    function recordMatchWinner(winnerGroup) {
+      if (matchRecorded || (groupA.length === 0 && groupB.length === 0)) return;
+      matchRecorded = true;
+
+      const winners = winnerGroup === 'A' ? groupA : groupB;
+      const losers = winnerGroup === 'A' ? groupB : groupA;
+
+      winners.forEach(w => {
+        const found = players.find(p => p.id === w.id);
+        if (found) {
+          found.wins = (found.wins || 0) + 1;
+          found.games = (found.games || 0) + 1;
+        }
+      });
+
+      losers.forEach(l => {
+        const found = players.find(p => p.id === l.id);
+        if (found) {
+          found.games = (found.games || 0) + 1;
+        }
+      });
+
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      matchHistory.unshift({
+        time: timeStr,
+        winner: winnerGroup,
+        teamA: groupA.map(p => p.name).join(', '),
+        teamB: groupB.map(p => p.name).join(', ')
+      });
+
+      saveData();
+      renderTeams();
+      renderRoster();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      matchHistoryList.innerHTML = '';
+      if (matchHistory.length === 0) {
+        matchHistoryList.innerHTML = '<div class="sub" style="font-size: 0.8rem;">ပွဲစဉ် မှတ်တမ်း မရှိသေးပါ</div>';
+        return;
+      }
+
+      matchHistory.slice(0, 15).forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+        const color = item.winner === 'A' ? 'var(--group-a)' : 'var(--group-b)';
+        row.innerHTML = `
+          <span><strong style="color:${color}">Group ${item.winner} နိုင်</strong> — A: [${item.teamA}] vs B: [${item.teamB}]</span>
+          <span style="color:var(--muted); flex-shrink:0;">${item.time}</span>
+        `;
+        matchHistoryList.appendChild(row);
+      });
+    }
+
+    function renderRoster() {
+      totalLabel.textContent = `စုစုပေါင်း ${players.length} ဦး`;
+      const canSplit = players.length >= 2;
+      randomSplitBtn.disabled = !canSplit;
+      balancedSplitBtn.disabled = !canSplit;
 
       rosterList.innerHTML = '';
-      players.forEach((p) => {
+      players.forEach(p => {
         const item = document.createElement('div');
-        item.className = 'player-item' + (p.id === currentPickedId ? ' active-pick' : '');
+        item.className = 'roster-item';
 
         const left = document.createElement('div');
-        left.className = 'player-left';
+        left.className = 'roster-left';
+        left.addEventListener('click', () => openPlayerModal(p));
 
         const img = document.createElement('img');
         img.src = p.photo || makeDefaultAvatar(p.name);
@@ -531,16 +1003,16 @@
         img.onerror = () => { img.src = makeDefaultAvatar(p.name); };
 
         const info = document.createElement('div');
-        const n = document.createElement('div');
-        n.className = 'player-name';
-        n.textContent = p.name;
+        const title = document.createElement('div');
+        title.className = 'roster-title';
+        title.textContent = `${p.name} (⭐${p.skill || 5})`;
 
-        const s = document.createElement('div');
-        s.className = 'player-sub';
-        s.textContent = p.role || 'အဖွဲ့သား';
+        const stats = document.createElement('div');
+        stats.className = 'roster-stats';
+        stats.textContent = `နိုင်ပွဲ: ${p.wins || 0}/${p.games || 0} • ${p.role || 'Squad'}`;
 
-        info.appendChild(n);
-        info.appendChild(s);
+        info.appendChild(title);
+        info.appendChild(stats);
         left.appendChild(img);
         left.appendChild(info);
 
@@ -550,35 +1022,17 @@
         delBtn.textContent = 'ဖျက်မည်';
         delBtn.addEventListener('click', () => {
           players = players.filter(x => x.id !== p.id);
-          pickedIdsInCycle = pickedIdsInCycle.filter(id => id !== p.id);
-          if (currentPickedId === p.id) currentPickedId = null;
-          savePlayers();
-          render();
-          if (players.length > 0 && !currentPickedId) {
-            setSpotlight(players[0], 'အဆင်သင့်');
-          } else if (players.length === 0) {
-            setSpotlight(null);
-          }
+          groupA = groupA.filter(x => x.id !== p.id);
+          groupB = groupB.filter(x => x.id !== p.id);
+          saveData();
+          renderRoster();
+          renderTeams();
         });
 
         item.appendChild(left);
         item.appendChild(delBtn);
         rosterList.appendChild(item);
       });
-
-      historyChips.innerHTML = '';
-      if (recentHistory.length === 0) {
-        const empty = document.createElement('span');
-        empty.textContent = 'မှတ်တမ်း မရှိသေးပါ';
-        historyChips.appendChild(empty);
-      } else {
-        recentHistory.slice(-8).reverse().forEach((name) => {
-          const chip = document.createElement('span');
-          chip.className = 'chip';
-          chip.textContent = name;
-          historyChips.appendChild(chip);
-        });
-      }
     }
 
     addForm.addEventListener('submit', async (e) => {
@@ -586,13 +1040,16 @@
       const name = nameInput.value.trim();
       if (!name) return;
 
-      const role = tagInput.value.trim();
+      const role = roleInput.value.trim();
+      const weapon = weaponInput.value.trim();
+      const skill = Number(skillInput.value) || 5;
+      const lore = loreInput.value.trim();
       const url = photoUrlInput.value.trim();
       let photo = makeDefaultAvatar(name);
 
       if (photoFileInput.files && photoFileInput.files[0]) {
         try {
-          photo = await readFileAsDataUrl(photoFileInput.files[0]);
+          photo = await compressImageFile(photoFileInput.files[0]);
         } catch {
           photo = makeDefaultAvatar(name);
         }
@@ -604,80 +1061,64 @@
         id: crypto.randomUUID(),
         name,
         role,
-        photo
+        weapon,
+        skill,
+        lore,
+        photo,
+        wins: 0,
+        games: 0
       });
 
-      savePlayers();
+      saveData();
       nameInput.value = '';
-      tagInput.value = '';
+      roleInput.value = '';
+      weaponInput.value = '';
+      skillInput.value = '5';
+      skillValueLabel.textContent = '5 / 10';
+      loreInput.value = '';
       photoUrlInput.value = '';
       photoFileInput.value = '';
-      render();
+      renderRoster();
+    });
 
-      if (players.length === 1) {
-        setSpotlight(players[0], 'အဆင်သင့်');
+    copyResultBtn.addEventListener('click', async () => {
+      if (groupA.length === 0 && groupB.length === 0) return;
+      const textA = groupA.map(p => `• ${p.name} (⭐${p.skill})`).join('\n');
+      const textB = groupB.map(p => `• ${p.name} (⭐${p.skill})`).join('\n');
+      const summary = `🎮 COD Private Room အဖွဲ့ခွဲရလဒ်\n\n🔵 GROUP A (${groupA.length} ဦး):\n${textA}\n\n🔴 GROUP B (${groupB.length} ဦး):\n${textB}`;
+
+      try {
+        await navigator.clipboard.writeText(summary);
+        copyResultBtn.textContent = '✅ Copy ကူးပြီးပါပြီ';
+        setTimeout(() => {
+          copyResultBtn.textContent = '📋 Chat ပို့ရန် Copy ကူးမည်';
+        }, 1800);
+      } catch {
+        alert(summary);
       }
     });
 
-    pickBtn.addEventListener('click', () => {
-      if (isSpinning || players.length === 0) return;
-
-      let pool = players;
-      if (noRepeatToggle.checked) {
-        pool = players.filter(p => !pickedIdsInCycle.includes(p.id));
-        if (pool.length === 0) {
-          pickedIdsInCycle = [];
-          pool = players;
-        }
-      }
-
-      const winner = pool[Math.floor(Math.random() * pool.length)];
-      isSpinning = true;
-      avatarRing.classList.remove('pulse');
-      render();
-
-      let ticks = 0;
-      const totalTicks = 14;
-      const spinTimer = setInterval(() => {
-        const previewPlayer = players[Math.floor(Math.random() * players.length)];
-        setSpotlight(previewPlayer, 'ရွေးချယ်နေသည်...');
-        ticks++;
-
-        if (ticks >= totalTicks) {
-          clearInterval(spinTimer);
-          currentPickedId = winner.id;
-          if (noRepeatToggle.checked && !pickedIdsInCycle.includes(winner.id)) {
-            pickedIdsInCycle.push(winner.id);
-          }
-          recentHistory.push(winner.name);
-          isSpinning = false;
-          setSpotlight(winner, 'ပွဲအတွက် ရွေးချယ်ခံရသူ');
-          avatarRing.classList.add('pulse');
-          render();
-        }
-      }, 75);
+    randomSplitBtn.addEventListener('click', splitRandom);
+    balancedSplitBtn.addEventListener('click', splitBalanced);
+    clearTeamsBtn.addEventListener('click', () => {
+      groupA = [];
+      groupB = [];
+      matchRecorded = false;
+      renderTeams();
     });
 
-    resetHistoryBtn.addEventListener('click', () => {
-      pickedIdsInCycle = [];
-      recentHistory = [];
-      currentPickedId = null;
-      avatarRing.classList.remove('pulse');
-      render();
-      if (players.length > 0) {
-        setSpotlight(players[0], 'အဆင်သင့်');
-      }
+    winABtn.addEventListener('click', () => recordMatchWinner('A'));
+    winBBtn.addEventListener('click', () => recordMatchWinner('B'));
+
+    clearHistoryBtn.addEventListener('click', () => {
+      matchHistory = [];
+      saveData();
+      renderHistory();
     });
 
-    noRepeatToggle.addEventListener('change', render);
-
-    // Initial render
-    render();
-    if (players.length > 0) {
-      setSpotlight(players[0], 'အဆင်သင့်');
-    } else {
-      setSpotlight(null);
-    }
+    renderRoster();
+    renderTeams();
+    renderHistory();
   </script>
 </body>
 </html>
