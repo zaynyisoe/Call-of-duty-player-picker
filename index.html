@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COD Private Room — ကစားသမား ကျပန်းရွေးချယ်စနစ်</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --panel-2: #1a2130;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.1), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tag {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Spotlight Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 14px;
+      background: linear-gradient(180deg, rgba(26, 33, 48, 0.85), rgba(15, 19, 28, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      min-height: 270px;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      margin-bottom: 14px;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .avatar-ring.pulse {
+      transform: scale(1.06);
+      box-shadow: 0 0 36px rgba(245, 158, 11, 0.5);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #0f131c;
+      display: block;
+    }
+
+    .picked-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .picked-name {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .picked-role {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-pick {
+      background: var(--accent);
+      color: #0b0e14;
+      font-size: 1rem;
+      padding: 12px 22px;
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .btn-pick:hover:not(:disabled) {
+      background: #fbbf24;
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #242e42;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .toggle-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toggle-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* Form & Roster */
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"],
+    input[type="url"] {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent-2);
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .roster {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .player-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .player-item.active-pick {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .player-left img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0f131c;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .history {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="tag">Private Room</span>
+        <div>
+          <h1>COD အဖွဲ့သား ကျပန်းရွေးချယ်စနစ်</h1>
+          <div class="sub">ဒီညပွဲအတွက် ကစားသမား နာမည်နှင့် ဓာတ်ပုံဖြင့် ကျပန်းရွေးချယ်ပါ</div>
+        </div>
+      </div>
+      <div class="sub" id="countLabel">ကစားသမား ၀ ဦး</div>
+    </header>
+
+    <div class="grid">
+      <!-- Left: Randomizer Stage -->
+      <section class="card">
+        <h2>ရွေးချယ်ခံရသူ မျက်နှာပြင်</h2>
+
+        <div class="stage">
+          <div class="avatar-ring" id="avatarRing">
+            <img id="spotlightImg" src="" alt="ရွေးချယ်ထားသော ကစားသမား" />
+          </div>
+          <div class="picked-label" id="pickedLabel">အဆင်သင့်</div>
+          <div class="picked-name" id="spotlightName">ကစားသမား ရွေးရန် နှိပ်ပါ</div>
+          <div class="picked-role" id="spotlightSub">မဲနှိုက်ရန် စောင့်ဆိုင်းနေသည်...</div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-pick" id="pickBtn" type="button">🎲 ကျပန်း ရွေးချယ်မည်</button>
+          <button class="btn-secondary" id="resetHistoryBtn" type="button">မှတ်တမ်း ပြန်စမည်</button>
+        </div>
+
+        <div class="toggle-row">
+          <label>
+            <input type="checkbox" id="noRepeatToggle" checked />
+            အားလုံး တစ်ပတ်ပြည့်သည်အထိ ထပ်မရွေးပါနှင့်
+          </label>
+          <span id="poolStatus"></span>
+        </div>
+
+        <div class="history">
+          <div>မကြာသေးမီက ရွေးချယ်ခံရသူများ -</div>
+          <div class="chips" id="historyChips"></div>
+        </div>
+      </section>
+
+      <!-- Right: Add & Manage Players -->
+      <section class="card">
+        <h2>အဖွဲ့သား စာရင်း</h2>
+
+        <form class="form-grid" id="addForm">
+          <input type="text" id="nameInput" placeholder="ကစားသမား နာမည် (ဥပမာ - Ghost, Viper, Shadow)" required />
+          <input type="text" id="tagInput" placeholder="အခန်းကဏ္ဍ / မှတ်ချက် (ဥပမာ - Sniper, Rusher)" />
+          <input type="url" id="photoUrlInput" placeholder="ဓာတ်ပုံ Link (မထည့်လည်း ရသည်၊ အောက်မှ ဖိုင်တင်နိုင်သည်)" />
+          <div class="file-row">
+            <input type="file" id="photoFileInput" accept="image/*" />
+          </div>
+          <button class="btn-secondary" type="submit">+ အဖွဲ့ထဲသို့ ထည့်မည်</button>
+        </form>
+
+        <div class="roster" id="rosterList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cod_private_room_roster_v1';
+
+    function makeDefaultAvatar(label) {
+      const initials = (label || '?').trim().slice(0, 2).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <rect width="160" height="160" fill="#1e293b"/>
+        <circle cx="80" cy="80" r="72" fill="none" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.45"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="48" font-weight="700">${initials}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const defaultPlayers = [
+      { id: crypto.randomUUID(), name: 'Player 1', role: 'Entry / Rusher', photo: makeDefaultAvatar('P1') },
+      { id: crypto.randomUUID(), name: 'Player 2', role: 'Sniper / Overmatch', photo: makeDefaultAvatar('P2') },
+      { id: crypto.randomUUID(), name: 'Player 3', role: 'Support / Flex', photo: makeDefaultAvatar('P3') },
+      { id: crypto.randomUUID(), name: 'Player 4', role: 'Anchor / Objective', photo: makeDefaultAvatar('P4') }
+    ];
+
+    let players = loadPlayers();
+    let pickedIdsInCycle = [];
+    let recentHistory = [];
+    let currentPickedId = null;
+    let isSpinning = false;
+
+    const nameInput = document.getElementById('nameInput');
+    const tagInput = document.getElementById('tagInput');
+    const photoUrlInput = document.getElementById('photoUrlInput');
+    const photoFileInput = document.getElementById('photoFileInput');
+    const addForm = document.getElementById('addForm');
+    const rosterList = document.getElementById('rosterList');
+    const countLabel = document.getElementById('countLabel');
+    const pickBtn = document.getElementById('pickBtn');
+    const resetHistoryBtn = document.getElementById('resetHistoryBtn');
+    const noRepeatToggle = document.getElementById('noRepeatToggle');
+    const poolStatus = document.getElementById('poolStatus');
+    const historyChips = document.getElementById('historyChips');
+
+    const spotlightImg = document.getElementById('spotlightImg');
+    const spotlightName = document.getElementById('spotlightName');
+    const spotlightSub = document.getElementById('spotlightSub');
+    const pickedLabel = document.getElementById('pickedLabel');
+    const avatarRing = document.getElementById('avatarRing');
+
+    function loadPlayers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultPlayers;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultPlayers;
+      } catch {
+        return defaultPlayers;
+      }
+    }
+
+    function savePlayers() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+      } catch {
+        // Ignore storage quota errors if large images are uploaded
+      }
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setSpotlight(player, labelText = 'ရွေးချယ်ခံရသူ') {
+      if (!player) {
+        spotlightImg.src = makeDefaultAvatar('?');
+        spotlightName.textContent = 'အဖွဲ့ထဲတွင် ကစားသမား မရှိပါ';
+        spotlightSub.textContent = 'စတင်ရန် ညာဘက်တွင် ကစားသမား ထည့်ပါ';
+        pickedLabel.textContent = 'စာရင်းလွတ်';
+        return;
+      }
+      spotlightImg.src = player.photo || makeDefaultAvatar(player.name);
+      spotlightImg.onerror = () => {
+        spotlightImg.src = makeDefaultAvatar(player.name);
+      };
+      spotlightName.textContent = player.name;
+      spotlightSub.textContent = player.role || 'Private Room အဖွဲ့သား';
+      pickedLabel.textContent = labelText;
+    }
+
+    function render() {
+      countLabel.textContent = `ကစားသမား ${players.length} ဦး`;
+      pickBtn.disabled = isSpinning || players.length === 0;
+
+      const remaining = players.filter(p => !pickedIdsInCycle.includes(p.id));
+      poolStatus.textContent = noRepeatToggle.checked
+        ? `ဒီတစ်ပတ်အတွက် ${remaining.length} ဦး ကျန်သေးသည်`
+        : 'အားလုံး ရွေးချယ်နိုင်သည်';
+
+      rosterList.innerHTML = '';
+      players.forEach((p) => {
+        const item = document.createElement('div');
+        item.className = 'player-item' + (p.id === currentPickedId ? ' active-pick' : '');
+
+        const left = document.createElement('div');
+        left.className = 'player-left';
+
+        const img = document.createElement('img');
+        img.src = p.photo || makeDefaultAvatar(p.name);
+        img.alt = p.name;
+        img.onerror = () => { img.src = makeDefaultAvatar(p.name); };
+
+        const info = document.createElement('div');
+        const n = document.createElement('div');
+        n.className = 'player-name';
+        n.textContent = p.name;
+
+        const s = document.createElement('div');
+        s.className = 'player-sub';
+        s.textContent = p.role || 'အဖွဲ့သား';
+
+        info.appendChild(n);
+        info.appendChild(s);
+        left.appendChild(img);
+        left.appendChild(info);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-danger';
+        delBtn.textContent = 'ဖျက်မည်';
+        delBtn.addEventListener('click', () => {
+          players = players.filter(x => x.id !== p.id);
+          pickedIdsInCycle = pickedIdsInCycle.filter(id => id !== p.id);
+          if (currentPickedId === p.id) currentPickedId = null;
+          savePlayers();
+          render();
+          if (players.length > 0 && !currentPickedId) {
+            setSpotlight(players[0], 'အဆင်သင့်');
+          } else if (players.length === 0) {
+            setSpotlight(null);
+          }
+        });
+
+        item.appendChild(left);
+        item.appendChild(delBtn);
+        rosterList.appendChild(item);
+      });
+
+      historyChips.innerHTML = '';
+      if (recentHistory.length === 0) {
+        const empty = document.createElement('span');
+        empty.textContent = 'မှတ်တမ်း မရှိသေးပါ';
+        historyChips.appendChild(empty);
+      } else {
+        recentHistory.slice(-8).reverse().forEach((name) => {
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.textContent = name;
+          historyChips.appendChild(chip);
+        });
+      }
+    }
+
+    addForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const role = tagInput.value.trim();
+      const url = photoUrlInput.value.trim();
+      let photo = makeDefaultAvatar(name);
+
+      if (photoFileInput.files && photoFileInput.files[0]) {
+        try {
+          photo = await readFileAsDataUrl(photoFileInput.files[0]);
+        } catch {
+          photo = makeDefaultAvatar(name);
+        }
+      } else if (url) {
+        photo = url;
+      }
+
+      players.push({
+        id: crypto.randomUUID(),
+        name,
+        role,
+        photo
+      });
+
+      savePlayers();
+      nameInput.value = '';
+      tagInput.value = '';
+      photoUrlInput.value = '';
+      photoFileInput.value = '';
+      render();
+
+      if (players.length === 1) {
+        setSpotlight(players[0], 'အဆင်သင့်');
+      }
+    });
+
+    pickBtn.addEventListener('click', () => {
+      if (isSpinning || players.length === 0) return;
+
+      let pool = players;
+      if (noRepeatToggle.checked) {
+        pool = players.filter(p => !pickedIdsInCycle.includes(p.id));
+        if (pool.length === 0) {
+          pickedIdsInCycle = [];
+          pool = players;
+        }
+      }
+
+      const winner = pool[Math.floor(Math.random() * pool.length)];
+      isSpinning = true;
+      avatarRing.classList.remove('pulse');
+      render();
+
+      let ticks = 0;
+      const totalTicks = 14;
+      const spinTimer = setInterval(() => {
+        const previewPlayer = players[Math.floor(Math.random() * players.length)];
+        setSpotlight(previewPlayer, 'ရွေးချယ်နေသည်...');
+        ticks++;
+
+        if (ticks >= totalTicks) {
+          clearInterval(spinTimer);
+          currentPickedId = winner.id;
+          if (noRepeatToggle.checked && !pickedIdsInCycle.includes(winner.id)) {
+            pickedIdsInCycle.push(winner.id);
+          }
+          recentHistory.push(winner.name);
+          isSpinning = false;
+          setSpotlight(winner, 'ပွဲအတွက် ရွေးချယ်ခံရသူ');
+          avatarRing.classList.add('pulse');
+          render();
+        }
+      }, 75);
+    });
+
+    resetHistoryBtn.addEventListener('click', () => {
+      pickedIdsInCycle = [];
+      recentHistory = [];
+      currentPickedId = null;
+      avatarRing.classList.remove('pulse');
+      render();
+      if (players.length > 0) {
+        setSpotlight(players[0], 'အဆင်သင့်');
+      }
+    });
+
+    noRepeatToggle.addEventListener('change', render);
+
+    // Initial render
+    render();
+    if (players.length > 0) {
+      setSpotlight(players[0], 'အဆင်သင့်');
+    } else {
+      setSpotlight(null);
+    }
+  </script>
+</body>
+</html>
