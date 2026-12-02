@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COD Private Room — Pro Squad &amp; Lore Manager</title>
+  <title>COD Private Room — Auto-Rating &amp; Lore Studio v4</title>
   <style>
     :root {
-      --bg: #080a0f;
-      --panel: #111622;
-      --panel-2: #182032;
-      --panel-3: #1f2940;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f3f6fb;
+      --bg: #06080d;
+      --panel: #0e131f;
+      --panel-2: #151d2e;
+      --panel-3: #1c273d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(245, 158, 11, 0.35);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f59e0b;
       --group-a: #38bdf8;
@@ -26,8 +27,9 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
-        radial-gradient(circle at 85% 5%, rgba(251, 113, 133, 0.12), transparent 42%),
+        radial-gradient(ellipse at 12% 0%, rgba(56, 189, 248, 0.14), transparent 45%),
+        radial-gradient(ellipse at 88% 0%, rgba(251, 113, 133, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.06), transparent 50%),
         var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -35,7 +37,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1220px;
       margin: 0 auto;
     }
 
@@ -44,7 +46,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 18px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
@@ -57,43 +59,70 @@
     }
 
     .badge-pro {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 113, 133, 0.2));
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(56, 189, 248, 0.18));
       color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-size: 0.75rem;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
+      letter-spacing: -0.01em;
     }
 
     .sub {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .pill-toggle.active {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
     }
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.38fr 0.62fr;
       gap: 18px;
     }
 
-    @media (max-width: 900px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 940px) {
+      .main-grid { grid-template-columns: 1fr; }
     }
 
     .card {
-      background: var(--panel);
+      background: rgba(14, 19, 31, 0.92);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 16px;
     }
 
@@ -101,60 +130,55 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .card-title h2 {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--muted);
-    }
-
-    /* Controls */
-    .control-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      font-weight: 700;
     }
 
     button {
       font-family: inherit;
       border: none;
       border-radius: 9px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     button:active { transform: scale(0.97); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent);
       color: #080a0f;
-      font-size: 0.95rem;
-      flex: 1.3;
-      min-width: 170px;
+      font-size: 0.9rem;
+      flex: 1.25;
+      min-width: 150px;
     }
     .btn-primary:hover:not(:disabled) { background: #fbbf24; }
 
     .btn-balance {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.15);
       color: var(--group-a);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      font-size: 0.9rem;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      font-size: 0.88rem;
       flex: 1.2;
-      min-width: 165px;
+      min-width: 150px;
     }
-    .btn-balance:hover:not(:disabled) { background: rgba(56, 189, 248, 0.25); }
+    .btn-balance:hover:not(:disabled) { background: rgba(56, 189, 248, 0.24); }
 
     .btn-secondary {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
     .btn-secondary:hover:not(:disabled) { background: var(--panel-3); }
 
@@ -163,23 +187,119 @@
       color: var(--group-a);
       border: 1px solid rgba(56, 189, 248, 0.4);
       font-size: 0.82rem;
-      padding: 7px 12px;
+      padding: 9px 12px;
+      width: 100%;
     }
+    .btn-win-a:hover:not(:disabled) { background: rgba(56, 189, 248, 0.25); }
 
     .btn-win-b {
       background: rgba(251, 113, 133, 0.15);
       color: var(--group-b);
       border: 1px solid rgba(251, 113, 133, 0.4);
       font-size: 0.82rem;
-      padding: 7px 12px;
+      padding: 9px 12px;
+      width: 100%;
     }
+    .btn-win-b:hover:not(:disabled) { background: rgba(251, 113, 133, 0.25); }
 
     .btn-danger {
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 5px 9px;
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      padding: 5px 8px;
+      font-size: 0.74rem;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.25); }
+
+    .btn-mini {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+    }
+    .btn-mini:hover:not(:disabled) {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Balance & Map Strip */
+    .hud-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .hud-strip { grid-template-columns: 1fr; }
+    }
+
+    .balance-meter {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .balance-labels {
+      display: flex;
+      justify-content: space-between;
       font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .meter-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .meter-a {
+      background: var(--group-a);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .meter-b {
+      background: var(--group-b);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .map-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .map-tag {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
     }
 
     /* Teams Grid */
@@ -189,7 +309,7 @@
       gap: 14px;
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 640px) {
       .teams-grid { grid-template-columns: 1fr; }
     }
 
@@ -198,7 +318,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      min-height: 240px;
+      min-height: 255px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -216,11 +336,11 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .team-title.a { color: var(--group-a); font-weight: 800; font-size: 1.05rem; }
-    .team-title.b { color: var(--group-b); font-weight: 800; font-size: 1.05rem; }
+    .team-title.a { color: var(--group-a); font-weight: 800; font-size: 1.03rem; }
+    .team-title.b { color: var(--group-b); font-weight: 800; font-size: 1.03rem; }
 
     .team-meta {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
@@ -232,7 +352,7 @@
     }
 
     .member-card {
-      background: rgba(8, 10, 15, 0.65);
+      background: rgba(6, 8, 13, 0.68);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 10px;
@@ -249,19 +369,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .member-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .member-left img {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
@@ -270,53 +390,63 @@
 
     .member-name {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .member-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .skill-pill {
       background: rgba(245, 158, 11, 0.15);
       color: var(--accent);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      flex-shrink: 0;
     }
 
     .member-lore-preview {
       margin-top: 6px;
       padding-top: 6px;
       border-top: 1px dashed rgba(255, 255, 255, 0.08);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: #cbd5e1;
       line-height: 1.4;
     }
 
     .empty-msg {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       text-align: center;
-      padding: 36px 10px;
+      padding: 42px 10px;
     }
 
-    /* Form */
+    /* Form & Roster */
     .form-grid {
       display: grid;
-      gap: 9px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
     input[type="text"],
     input[type="url"],
+    input[type="number"],
     textarea,
     select {
       width: 100%;
@@ -324,14 +454,14 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     textarea {
       resize: vertical;
-      min-height: 62px;
+      min-height: 56px;
     }
 
     input:focus, textarea:focus, select:focus {
@@ -349,8 +479,8 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 0.84rem;
+      padding: 8px 10px;
+      font-size: 0.83rem;
     }
 
     .range-top {
@@ -365,13 +495,19 @@
       accent-color: var(--accent);
     }
 
+    .roster-controls {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
     .roster-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       max-height: 360px;
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: 3px;
     }
 
     .roster-item {
@@ -385,17 +521,36 @@
       padding: 8px 10px;
     }
 
+    .roster-item.offline { opacity: 0.45; }
+
     .roster-left {
       display: flex;
       align-items: center;
       gap: 9px;
       min-width: 0;
-      cursor: pointer;
+      flex: 1;
     }
 
-    .roster-left img {
-      width: 38px;
-      height: 38px;
+    .active-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .roster-profile {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .roster-profile img {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
@@ -403,18 +558,18 @@
 
     .roster-title {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.87rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .roster-stats {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    /* Match Log */
+    /* Match History */
     .history-box {
       margin-top: 16px;
       padding-top: 12px;
@@ -426,31 +581,39 @@
       flex-direction: column;
       gap: 6px;
       margin-top: 8px;
-      max-height: 150px;
+      max-height: 185px;
       overflow-y: auto;
     }
 
     .history-item {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 7px 10px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
     }
 
-    /* Modal for Lore / Edit */
+    .history-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Modal & Studio Tabs */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -459,30 +622,34 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      max-width: 440px;
+      max-width: 470px;
       width: 100%;
       padding: 20px;
-      text-align: center;
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
-    .modal img {
-      width: 96px;
-      height: 96px;
+    .modal-center { text-align: center; }
+
+    .modal img.avatar-lg {
+      width: 94px;
+      height: 94px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .modal h3 { margin: 4px 0; font-size: 1.3rem; }
-    .modal .role-tag { color: var(--accent); font-size: 0.85rem; font-weight: 700; }
+    .modal h3 { margin: 4px 0; font-size: 1.22rem; }
+    .modal .role-tag { color: var(--accent); font-size: 0.84rem; font-weight: 700; }
+
     .modal .lore-full {
-      margin: 14px 0;
+      margin: 12px 0;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.55;
       color: #e2e8f0;
       text-align: left;
@@ -501,29 +668,95 @@
       padding: 8px;
     }
 
-    .stat-val { font-weight: 800; font-size: 1.05rem; color: var(--group-a); }
+    .stat-val { font-weight: 800; font-size: 1.04rem; color: var(--group-a); }
     .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      background: var(--panel-2);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--panel-3);
+      color: var(--accent);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .preset-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .preset-btn img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+
+    .preset-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <span class="badge-pro">COD PRIVATE ROOM</span>
+        <span class="badge-pro">COD PRIVATE ROOM • V4</span>
         <div>
-          <h1>အဖွဲ့ခွဲစနစ်၊ စကေးနှင့် ကစားသမား ရာဇဝင်</h1>
-          <div class="sub">ကျပန်း (Random) သို့မဟုတ် စကေးမျှတ (Skill Balanced) စနစ်ဖြင့် Group A &amp; B ခွဲပါ</div>
+          <h1>အဖွဲ့ခွဲစနစ်၊ Auto Rating နှင့် ကစားသမား ရာဇဝင်</h1>
+          <div class="sub">ပွဲရလဒ်အလိုက် Skill Rating အလိုအလျောက် တက်/ကျ စနစ် + Photo &amp; Lore Studio</div>
         </div>
       </div>
-      <div class="sub" id="totalLabel">စုစုပေါင်း ၀ ဦး</div>
+
+      <div class="header-actions">
+        <button class="pill-toggle active" id="autoRatingToggle" type="button" title="ပွဲပြီးတိုင်း Skill Rating အလိုအလျောက် တွက်ချက်ရန်">
+          <span>⚡ Auto Rating: ON</span>
+        </button>
+        <span class="sub" id="totalLabel">Online 0 / 0 ဦး</span>
+        <button class="btn-secondary" id="exportBtn" type="button" style="padding: 6px 10px; font-size: 0.75rem;">💾 Backup</button>
+        <button class="btn-secondary" id="importBtn" type="button" style="padding: 6px 10px; font-size: 0.75rem;">📂 Restore</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+      </div>
     </header>
 
     <div class="main-grid">
-      <!-- Left: Teams & Match History -->
+      <!-- Left Column: Teams, Balance Meter, Map & Match History -->
       <section class="card">
         <div class="card-title">
-          <h2>အဖွဲ့ခွဲ ရလဒ် (ကစားသမားကတ်ကို နှိပ်၍ ရာဇဝင်ကြည့်နိုင်သည်)</h2>
-          <button class="btn-secondary" id="copyResultBtn" type="button">📋 Chat ပို့ရန် Copy ကူးမည်</button>
+          <h2>အဖွဲ့ခွဲ ရလဒ် (ကတ်ကိုနှိပ်၍ Photo/Lore ပြင်နိုင် • ⇄ နှိပ်၍ အဖွဲ့ပြောင်းနိုင်)</h2>
+          <button class="btn-secondary" id="copyResultBtn" type="button">📋 Copy Squad</button>
         </div>
 
         <div class="control-bar">
@@ -532,12 +765,35 @@
           <button class="btn-secondary" id="clearTeamsBtn" type="button">ရှင်းလင်းမည်</button>
         </div>
 
+        <!-- Balance Meter + Random Map -->
+        <div class="hud-strip">
+          <div class="balance-meter">
+            <div class="balance-labels">
+              <span style="color: var(--group-a);" id="meterLabelA">Group A: 0.0</span>
+              <span style="color: var(--muted);" id="meterDiffLabel">မျှတမှု (Diff): 0.0</span>
+              <span style="color: var(--group-b);" id="meterLabelB">Group B: 0.0</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-a" id="meterBarA" style="width: 50%;"></div>
+              <div class="meter-b" id="meterBarB" style="width: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <div>
+              <span class="map-tag">MAP / MODE</span>
+              <div id="selectedMapText" style="font-size: 0.82rem; font-weight: 700; margin-top: 3px; color: var(--muted);">မရွေးရသေးပါ</div>
+            </div>
+            <button class="btn-secondary" id="randomMapBtn" type="button" style="padding: 6px 10px; font-size: 0.76rem;">🗺️ ရွေးမည်</button>
+          </div>
+        </div>
+
         <div class="teams-grid">
           <div class="team-box a">
             <div>
               <div class="team-header">
                 <span class="team-title a">GROUP A</span>
-                <span class="team-meta" id="metaA">0 ဦး • စကေး 0</span>
+                <span class="team-meta" id="metaA">0 ဦး • စကေး 0.0</span>
               </div>
               <div class="member-list" id="listA">
                 <div class="empty-msg">ခလုတ်နှိပ်ပြီး အဖွဲ့ခွဲပါ</div>
@@ -550,7 +806,7 @@
             <div>
               <div class="team-header">
                 <span class="team-title b">GROUP B</span>
-                <span class="team-meta" id="metaB">0 ဦး • စကေး 0</span>
+                <span class="team-meta" id="metaB">0 ဦး • စကေး 0.0</span>
               </div>
               <div class="member-list" id="listB">
                 <div class="empty-msg">ခလုတ်နှိပ်ပြီး အဖွဲ့ခွဲပါ</div>
@@ -562,14 +818,14 @@
 
         <div class="history-box">
           <div class="card-title" style="margin-bottom: 6px;">
-            <h2>ပွဲစဉ် ရာဇဝင် မှတ်တမ်း (Match History)</h2>
-            <button class="btn-secondary" id="clearHistoryBtn" type="button" style="padding: 4px 10px; font-size: 0.76rem;">မှတ်တမ်းဖျက်မည်</button>
+            <h2>ပွဲစဉ် ရာဇဝင် မှတ်တမ်း (အနိုင်အသင်း ပြောင်းနိုင် / ဖျက်လျှင် Rating ပြန်ညှိပေးသည်)</h2>
+            <button class="btn-secondary" id="clearHistoryBtn" type="button" style="padding: 4px 10px; font-size: 0.74rem;">မှတ်တမ်းဖျက်မည်</button>
           </div>
           <div class="history-list" id="matchHistoryList"></div>
         </div>
       </section>
 
-      <!-- Right: Add Player with Photo, Skill & Lore -->
+      <!-- Right Column: Add Player & Active Lobby Roster -->
       <section class="card">
         <div class="card-title">
           <h2>ကစားသမား အသစ်ထည့်ရန်</h2>
@@ -585,13 +841,13 @@
 
           <div class="range-wrap">
             <div class="range-top">
-              <span>စကေး အဆင့် (Skill Rating)</span>
-              <strong id="skillValueLabel" style="color: var(--accent);">5 / 10</strong>
+              <span>စတင် စကေး အဆင့် (Base Skill)</span>
+              <strong id="skillValueLabel" style="color: var(--accent);">5.0 / 10</strong>
             </div>
-            <input type="range" id="skillInput" min="1" max="10" value="5" />
+            <input type="range" id="skillInput" min="1" max="10" step="0.5" value="5" />
           </div>
 
-          <textarea id="loreInput" placeholder="ကစားသမား ရာဇဝင် / မှတ်ချက် (ဥပမာ - ညတိုင်း 1v5 clutch နိုင်သူ၊ Rush ထိုးရင် အမြဲအရင်ကျသူ...)"></textarea>
+          <textarea id="loreInput" placeholder="ကစားသမား ရာဇဝင် / မှတ်ချက် (ဥပမာ - ညတိုင်း 1v5 clutch နိုင်သူ...)"></textarea>
 
           <input type="url" id="photoUrlInput" placeholder="ဓာတ်ပုံ Link (မထည့်လည်း ရသည်)" />
           <input type="file" id="photoFileInput" accept="image/*" />
@@ -599,52 +855,146 @@
           <button class="btn-primary" type="submit" style="width: 100%;">+ အဖွဲ့စာရင်းထဲ ထည့်မည်</button>
         </form>
 
-        <div class="card-title" style="margin-top: 10px;">
-          <h2>အဖွဲ့သား စာရင်း (နှိပ်၍ ရာဇဝင်ကြည့်ပါ)</h2>
+        <div class="card-title" style="margin-top: 10px; margin-bottom: 8px;">
+          <h2>အဖွဲ့သား စာရင်း (✓ ပါဝင်သူရွေး • နှိပ်၍ ပြင်ဆင်)</h2>
+        </div>
+        <div class="roster-controls">
+          <button class="btn-secondary" id="selectAllBtn" type="button" style="flex:1; padding: 5px 8px; font-size: 0.75rem;">✓ အားလုံးရွေး</button>
+          <button class="btn-secondary" id="deselectAllBtn" type="button" style="flex:1; padding: 5px 8px; font-size: 0.75rem;">✕ အားလုံးဖြုတ်</button>
         </div>
         <div class="roster-list" id="rosterList"></div>
       </section>
     </div>
   </div>
 
-  <!-- Player Lore Modal -->
+  <!-- Player Studio Modal (View + Edit Lore/Photo/Stats) -->
   <div class="modal-backdrop" id="loreModal">
     <div class="modal">
-      <img id="modalImg" src="" alt="Player" />
-      <h3 id="modalName">Player Name</h3>
-      <div class="role-tag" id="modalRole">Role • Weapon</div>
+      <div id="modalViewMode" class="modal-center">
+        <img id="modalImg" class="avatar-lg" src="" alt="Player" />
+        <h3 id="modalName">Player Name</h3>
+        <div class="role-tag" id="modalRole">Role • Weapon</div>
 
-      <div class="lore-full" id="modalLore">ရာဇဝင် မရှိသေးပါ။</div>
+        <div class="lore-full" id="modalLore">ရာဇဝင် မရှိသေးပါ။</div>
 
-      <div class="modal-stats">
-        <div class="stat-box">
-          <div class="stat-val" id="modalSkill">5/10</div>
-          <div class="stat-lbl">စကေး (Skill)</div>
+        <div class="modal-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="modalSkill">5.0/10</div>
+            <div class="stat-lbl">စကေး (Rating)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="modalWins">0</div>
+            <div class="stat-lbl">အနိုင်ရပွဲ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="modalGames">0</div>
+            <div class="stat-lbl">စုစုပေါင်းပွဲ</div>
+          </div>
         </div>
-        <div class="stat-box">
-          <div class="stat-val" id="modalWins">0</div>
-          <div class="stat-lbl">အနိုင်ရပွဲ</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="modalGames">0</div>
-          <div class="stat-lbl">စုစုပေါင်းပွဲ</div>
+
+        <div class="modal-actions">
+          <button class="btn-balance" id="openStudioBtn" type="button">🎨 Photo &amp; Lore ပြင်မည်</button>
+          <button class="btn-secondary" id="closeModalBtn" type="button">ပိတ်မည်</button>
         </div>
       </div>
 
-      <button class="btn-secondary" id="closeModalBtn" type="button" style="width: 100%;">ပိတ်မည်</button>
+      <div id="modalStudioMode" style="display: none;">
+        <h3 style="text-align: center; margin-bottom: 10px;">Player Studio — ပြင်ဆင်ရန်</h3>
+
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-tab="loreTab">📜 Lore &amp; Skill</button>
+          <button type="button" class="tab-btn" data-tab="photoTab">🖼️ Photo</button>
+          <button type="button" class="tab-btn" data-tab="statsTab">📊 Match Stats</button>
+        </div>
+
+        <form id="studioForm">
+          <!-- Tab 1: Lore & Skill -->
+          <div id="loreTab" class="form-grid">
+            <input type="text" id="editNameInput" placeholder="ကစားသမား နာမည်" required />
+            <div class="row-2">
+              <input type="text" id="editRoleInput" placeholder="Role" />
+              <input type="text" id="editWeaponInput" placeholder="လက်စွဲသေနတ်" />
+            </div>
+            <div class="range-wrap">
+              <div class="range-top">
+                <span>စကေး အဆင့် (Skill Rating)</span>
+                <strong id="editSkillLabel" style="color: var(--accent);">5.0 / 10</strong>
+              </div>
+              <input type="range" id="editSkillInput" min="1" max="10" step="0.5" value="5" />
+            </div>
+            <textarea id="editLoreInput" placeholder="ရာဇဝင် / မှတ်ချက် (Lore)"></textarea>
+          </div>
+
+          <!-- Tab 2: Photo Studio -->
+          <div id="photoTab" class="form-grid" style="display: none;">
+            <div style="text-align: center;">
+              <img id="studioPhotoPreview" class="avatar-lg" src="" alt="Preview" />
+            </div>
+            <div style="font-size: 0.78rem; color: var(--muted);">Quick Tactical Avatars:</div>
+            <div class="preset-grid" id="presetAvatarsGrid"></div>
+            <input type="url" id="editPhotoUrlInput" placeholder="Photo URL ထည့်ရန်" />
+            <input type="file" id="editPhotoFileInput" accept="image/*" />
+          </div>
+
+          <!-- Tab 3: Manual Match Stats Override -->
+          <div id="statsTab" class="form-grid" style="display: none;">
+            <div class="row-2">
+              <div>
+                <label style="font-size: 0.76rem; color: var(--muted);">အနိုင်ရပွဲ (Wins)</label>
+                <input type="number" id="editWinsInput" min="0" value="0" />
+              </div>
+              <div>
+                <label style="font-size: 0.76rem; color: var(--muted);">စုစုပေါင်းပွဲ (Games)</label>
+                <input type="number" id="editGamesInput" min="0" value="0" />
+              </div>
+            </div>
+            <div class="sub" style="font-size: 0.76rem;">
+              မှတ်ချက် — ပုံမှန်အားဖြင့် ပွဲပြီးတိုင်း Auto Rating နဲ့ Stats က အလိုအလျောက် တိုးသွားပါသည်။
+            </div>
+          </div>
+
+          <div class="modal-actions" style="margin-top: 12px;">
+            <button class="btn-primary" type="submit">💾 သိမ်းဆည်းမည်</button>
+            <button class="btn-secondary" id="backToViewBtn" type="button">နောက်သို့</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
   <script>
-    const PLAYERS_KEY = 'cod_pro_players_v2';
-    const HISTORY_KEY = 'cod_pro_history_v2';
+    const PLAYERS_KEY = 'cod_pro_players_v4';
+    const HISTORY_KEY = 'cod_pro_history_v4';
+    const SETTINGS_KEY = 'cod_pro_settings_v4';
 
-    function makeDefaultAvatar(label) {
+    const COD_MAPS = [
+      'Search & Destroy — Firing Range',
+      'Search & Destroy — Standoff',
+      'Search & Destroy — Summit',
+      'Search & Destroy — Coastal',
+      'Search & Destroy — Tunisia',
+      'Search & Destroy — Terminal',
+      'Hardpoint — Nuketown',
+      'Hardpoint — Shipment',
+      'Hardpoint — Raid',
+      'Team Deathmatch — Crash',
+      'Team Deathmatch — Crossfire',
+      'Gunfight — Killhouse'
+    ];
+
+    const PRESET_THEMES = [
+      { label: 'Amber', bg: '#1e293b', ring: '#f59e0b', fg: '#fef3c7' },
+      { label: 'Sky', bg: '#0f172a', ring: '#38bdf8', fg: '#e0f2fe' },
+      { label: 'Rose', bg: '#1f1024', ring: '#fb7185', fg: '#ffe4e6' },
+      { label: 'Emerald', bg: '#091f1a', ring: '#22c55e', fg: '#dcfce7' }
+    ];
+
+    function makeAvatarSvg(label, theme = PRESET_THEMES[0]) {
       const initials = (label || '?').trim().slice(0, 2).toUpperCase();
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-        <rect width="160" height="160" fill="#1e293b"/>
-        <circle cx="80" cy="80" r="72" fill="none" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.5"/>
-        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="48" font-weight="700">${initials}</text>
+        <rect width="160" height="160" fill="${theme.bg}"/>
+        <circle cx="80" cy="80" r="70" fill="none" stroke="${theme.ring}" stroke-width="4" stroke-opacity="0.7"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="${theme.fg}" font-family="system-ui, sans-serif" font-size="48" font-weight="800">${initials}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
@@ -655,69 +1005,132 @@
         name: 'Ghost_MM',
         role: 'Sniper',
         weapon: 'DL Q33',
-        skill: 8,
+        skill: 8.0,
         lore: 'အဝေးကနေ တစ်ချက်တည်း ခေါင်းဖြတ်တတ်သူ။ ညနက်လေ လက်စွမ်းပိုပြလေ ဖြစ်သည်။',
-        photo: makeDefaultAvatar('GM'),
+        photo: makeAvatarSvg('GM', PRESET_THEMES[0]),
         wins: 0,
-        games: 0
+        games: 0,
+        active: true
       },
       {
         id: crypto.randomUUID(),
         name: 'Viper_Rush',
         role: 'Entry / Rusher',
         weapon: 'QQ9',
-        skill: 7,
+        skill: 7.0,
         lore: 'ဗုံးမထောင်ခင် ရန်သူစခန်းထဲ အရင်ပြေးဝင်တတ်သူ။ အနိုင်ရရင် MVP၊ ရှုံးရင် အရင်ဆုံးကျသူ။',
-        photo: makeDefaultAvatar('VR'),
+        photo: makeAvatarSvg('VR', PRESET_THEMES[2]),
         wins: 0,
-        games: 0
+        games: 0,
+        active: true
       },
       {
         id: crypto.randomUUID(),
         name: 'Shadow_99',
         role: 'Support / Flex',
         weapon: 'AK117',
-        skill: 6,
+        skill: 6.0,
         lore: 'အဖွဲ့သားတွေ နောက်ကနေ Smoke ပစ်ပြီး အမြဲကာကွယ်ပေးတတ်တဲ့ စိတ်ချရသူ။',
-        photo: makeDefaultAvatar('S9'),
+        photo: makeAvatarSvg('S9', PRESET_THEMES[1]),
         wins: 0,
-        games: 0
+        games: 0,
+        active: true
       },
       {
         id: crypto.randomUUID(),
         name: 'Tank_Boy',
         role: 'Anchor',
         weapon: 'Holger 26',
-        skill: 5,
+        skill: 5.0,
         lore: 'Point ထဲမှာ ကျောက်ချသလို ထိုင်စောင့်တတ်သူ။ ဘယ်သူလာလာ မလွှတ်ပေးတတ်။',
-        photo: makeDefaultAvatar('TB'),
+        photo: makeAvatarSvg('TB', PRESET_THEMES[3]),
         wins: 0,
-        games: 0
+        games: 0,
+        active: true
       },
       {
         id: crypto.randomUUID(),
         name: 'Lucky_Noob',
         role: 'Wildcard',
         weapon: 'Any Gun',
-        skill: 4,
+        skill: 4.0,
         lore: 'မထင်မှတ်ဘဲ 1v3 clutch နိုင်သွားတတ်သလို ကိုယ့်ဗုံးကိုယ်ပြန်နင်းမိတတ်သူ။',
-        photo: makeDefaultAvatar('LN'),
+        photo: makeAvatarSvg('LN', PRESET_THEMES[0]),
         wins: 0,
-        games: 0
+        games: 0,
+        active: true
       }
     ];
 
-    let players = loadJson(PLAYERS_KEY, samplePlayers);
-    let matchHistory = loadJson(HISTORY_KEY, []);
-    let groupA = [];
-    let groupB = [];
-    let matchRecorded = false;
+    function loadPlayersWithMigration() {
+      for (const key of [PLAYERS_KEY, 'cod_pro_players_v3', 'cod_pro_players_v2']) {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              return parsed.map(p => ({
+                active: true,
+                skill: Number(p.skill) || 5,
+                wins: Number(p.wins) || 0,
+                games: Number(p.games) || 0,
+                ...p
+              }));
+            }
+          } catch {}
+        }
+      }
+      return samplePlayers;
+    }
 
+    function loadHistoryWithMigration() {
+      for (const key of [HISTORY_KEY, 'cod_pro_history_v3', 'cod_pro_history_v2']) {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          } catch {}
+        }
+      }
+      return [];
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) return { autoRating: true, ...JSON.parse(raw) };
+      } catch {}
+      return { autoRating: true };
+    }
+
+    let players = loadPlayersWithMigration();
+    let matchHistory = loadHistoryWithMigration();
+    let settings = loadSettings();
+
+    let groupAIds = [];
+    let groupBIds = [];
+    let matchRecorded = false;
+    let currentMap = '';
+    let editingPlayerId = null;
+    let draftPhotoData = '';
+
+    // DOM Refs
+    const autoRatingToggle = document.getElementById('autoRatingToggle');
     const totalLabel = document.getElementById('totalLabel');
     const randomSplitBtn = document.getElementById('randomSplitBtn');
     const balancedSplitBtn = document.getElementById('balancedSplitBtn');
     const clearTeamsBtn = document.getElementById('clearTeamsBtn');
     const copyResultBtn = document.getElementById('copyResultBtn');
+    const randomMapBtn = document.getElementById('randomMapBtn');
+    const selectedMapText = document.getElementById('selectedMapText');
+
+    const meterLabelA = document.getElementById('meterLabelA');
+    const meterLabelB = document.getElementById('meterLabelB');
+    const meterDiffLabel = document.getElementById('meterDiffLabel');
+    const meterBarA = document.getElementById('meterBarA');
+    const meterBarB = document.getElementById('meterBarB');
+
     const winABtn = document.getElementById('winABtn');
     const winBBtn = document.getElementById('winBBtn');
     const listA = document.getElementById('listA');
@@ -737,31 +1150,57 @@
     const photoUrlInput = document.getElementById('photoUrlInput');
     const photoFileInput = document.getElementById('photoFileInput');
     const rosterList = document.getElementById('rosterList');
+    const selectAllBtn = document.getElementById('selectAllBtn');
+    const deselectAllBtn = document.getElementById('deselectAllBtn');
 
     const loreModal = document.getElementById('loreModal');
+    const modalViewMode = document.getElementById('modalViewMode');
+    const modalStudioMode = document.getElementById('modalStudioMode');
+    const openStudioBtn = document.getElementById('openStudioBtn');
+    const backToViewBtn = document.getElementById('backToViewBtn');
     const closeModalBtn = document.getElementById('closeModalBtn');
 
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : fallback;
-      } catch {
-        return fallback;
-      }
-    }
+    const studioForm = document.getElementById('studioForm');
+    const editNameInput = document.getElementById('editNameInput');
+    const editRoleInput = document.getElementById('editRoleInput');
+    const editWeaponInput = document.getElementById('editWeaponInput');
+    const editSkillInput = document.getElementById('editSkillInput');
+    const editSkillLabel = document.getElementById('editSkillLabel');
+    const editLoreInput = document.getElementById('editLoreInput');
+    const editPhotoUrlInput = document.getElementById('editPhotoUrlInput');
+    const editPhotoFileInput = document.getElementById('editPhotoFileInput');
+    const studioPhotoPreview = document.getElementById('studioPhotoPreview');
+    const presetAvatarsGrid = document.getElementById('presetAvatarsGrid');
+    const editWinsInput = document.getElementById('editWinsInput');
+    const editGamesInput = document.getElementById('editGamesInput');
 
-    function saveData() {
+    const exportBtn = document.getElementById('exportBtn');
+    const importBtn = document.getElementById('importBtn');
+    const importFileInput = document.getElementById('importFileInput');
+
+    function saveAll() {
       try {
         localStorage.setItem(PLAYERS_KEY, JSON.stringify(players));
         localStorage.setItem(HISTORY_KEY, JSON.stringify(matchHistory));
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
       } catch {
         alert('ပုံဖိုင်ဆိုဒ် ကြီးလွန်းသဖြင့် သိမ်းဆည်းရန် နေရာမလုံလောက်ပါ။');
       }
     }
 
-    // Compress uploaded image so localStorage never overflows
+    function updateAutoRatingUI() {
+      autoRatingToggle.classList.toggle('active', !!settings.autoRating);
+      autoRatingToggle.innerHTML = settings.autoRating
+        ? '<span>⚡ Auto Rating: ON</span>'
+        : '<span>⏸️ Auto Rating: OFF</span>';
+    }
+
+    autoRatingToggle.addEventListener('click', () => {
+      settings.autoRating = !settings.autoRating;
+      saveAll();
+      updateAutoRatingUI();
+    });
+
     function compressImageFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -777,7 +1216,7 @@
             const sx = (img.width - minSide) / 2;
             const sy = (img.height - minSide) / 2;
             ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-            resolve(canvas.toDataURL('image/jpeg', 0.8));
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -787,25 +1226,182 @@
       });
     }
 
-    function openPlayerModal(player) {
-      document.getElementById('modalImg').src = player.photo || makeDefaultAvatar(player.name);
+    function clampRating(val) {
+      const clamped = Math.max(1.0, Math.min(10.0, Number(val) || 5.0));
+      return Math.round(clamped * 10) / 10;
+    }
+
+    function computeMatchRatingDeltas(winners, losers) {
+      if (!settings.autoRating || winners.length === 0 || losers.length === 0) {
+        return { deltas: {}, summary: '' };
+      }
+      const avgW = winners.reduce((s, p) => s + Number(p.skill || 5), 0) / winners.length;
+      const avgL = losers.reduce((s, p) => s + Number(p.skill || 5), 0) / losers.length;
+      // Underdog wins earn up to +0.8, favorite wins earn at least +0.2
+      const diff = avgL - avgW; // positive when winners were underdogs
+      const winDelta = Math.round(Math.max(0.2, Math.min(0.8, 0.4 + diff * 0.12)) * 10) / 10;
+      const lossDelta = -Math.round(Math.max(0.2, Math.min(0.7, 0.35 + diff * 0.1)) * 10) / 10;
+
+      const deltas = {};
+      winners.forEach(p => { deltas[p.id] = winDelta; });
+      losers.forEach(p => { deltas[p.id] = lossDelta; });
+
+      return {
+        deltas,
+        summary: `+${winDelta.toFixed(1)} / ${lossDelta.toFixed(1)}`
+      };
+    }
+
+    function applyDeltas(deltas, sign = 1) {
+      Object.entries(deltas).forEach(([id, delta]) => {
+        const p = players.find(x => x.id === id);
+        if (p) {
+          p.skill = clampRating(Number(p.skill || 5) + Number(delta) * sign);
+        }
+      });
+    }
+
+    // Modal & Studio Logic
+    function switchStudioTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      ['loreTab', 'photoTab', 'statsTab'].forEach(id => {
+        document.getElementById(id).style.display = id === tabName ? 'grid' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchStudioTab(btn.dataset.tab));
+    });
+
+    function buildPresetAvatars(player) {
+      presetAvatarsGrid.innerHTML = '';
+      PRESET_THEMES.forEach(theme => {
+        const svgUrl = makeAvatarSvg(player.name, theme);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn';
+        btn.innerHTML = `<img src="${svgUrl}" alt="${theme.label}" /><span>${theme.label}</span>`;
+        btn.addEventListener('click', () => {
+          draftPhotoData = svgUrl;
+          studioPhotoPreview.src = svgUrl;
+        });
+        presetAvatarsGrid.appendChild(btn);
+      });
+    }
+
+    function openPlayerModal(playerId, startInStudio = false) {
+      const player = players.find(p => p.id === playerId);
+      if (!player) return;
+      editingPlayerId = player.id;
+      draftPhotoData = player.photo || makeAvatarSvg(player.name);
+
+      document.getElementById('modalImg').src = draftPhotoData;
       document.getElementById('modalName').textContent = player.name;
       const roleParts = [player.role, player.weapon].filter(Boolean);
       document.getElementById('modalRole').textContent = roleParts.length ? roleParts.join(' • ') : 'Private Room Squad';
       document.getElementById('modalLore').textContent = player.lore || 'ဒီကစားသမားအတွက် ရာဇဝင် မှတ်ချက် မရေးရသေးပါ။';
-      document.getElementById('modalSkill').textContent = `${player.skill || 5}/10`;
+      document.getElementById('modalSkill').textContent = `${Number(player.skill || 5).toFixed(1)}/10`;
       document.getElementById('modalWins').textContent = player.wins || 0;
       document.getElementById('modalGames').textContent = player.games || 0;
+
+      editNameInput.value = player.name || '';
+      editRoleInput.value = player.role || '';
+      editWeaponInput.value = player.weapon || '';
+      editSkillInput.value = Number(player.skill || 5);
+      editSkillLabel.textContent = `${Number(editSkillInput.value).toFixed(1)} / 10`;
+      editLoreInput.value = player.lore || '';
+      editPhotoUrlInput.value = '';
+      editPhotoFileInput.value = '';
+      studioPhotoPreview.src = draftPhotoData;
+      editWinsInput.value = player.wins || 0;
+      editGamesInput.value = player.games || 0;
+      buildPresetAvatars(player);
+
+      if (startInStudio) {
+        modalViewMode.style.display = 'none';
+        modalStudioMode.style.display = 'block';
+        switchStudioTab('loreTab');
+      } else {
+        modalViewMode.style.display = 'block';
+        modalStudioMode.style.display = 'none';
+      }
+
       loreModal.classList.add('open');
     }
+
+    openStudioBtn.addEventListener('click', () => {
+      modalViewMode.style.display = 'none';
+      modalStudioMode.style.display = 'block';
+      switchStudioTab('loreTab');
+    });
+
+    backToViewBtn.addEventListener('click', () => {
+      modalStudioMode.style.display = 'none';
+      modalViewMode.style.display = 'block';
+    });
 
     closeModalBtn.addEventListener('click', () => loreModal.classList.remove('open'));
     loreModal.addEventListener('click', (e) => {
       if (e.target === loreModal) loreModal.classList.remove('open');
     });
 
+    editSkillInput.addEventListener('input', () => {
+      editSkillLabel.textContent = `${Number(editSkillInput.value).toFixed(1)} / 10`;
+    });
+
+    editPhotoUrlInput.addEventListener('input', () => {
+      const val = editPhotoUrlInput.value.trim();
+      if (val) {
+        draftPhotoData = val;
+        studioPhotoPreview.src = val;
+      }
+    });
+
+    editPhotoFileInput.addEventListener('change', async () => {
+      if (editPhotoFileInput.files && editPhotoFileInput.files[0]) {
+        try {
+          draftPhotoData = await compressImageFile(editPhotoFileInput.files[0]);
+          studioPhotoPreview.src = draftPhotoData;
+        } catch {}
+      }
+    });
+
+    studioForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const player = players.find(p => p.id === editingPlayerId);
+      if (!player) return;
+
+      const newName = editNameInput.value.trim();
+      if (!newName) return;
+
+      player.name = newName;
+      player.role = editRoleInput.value.trim();
+      player.weapon = editWeaponInput.value.trim();
+      player.skill = clampRating(editSkillInput.value);
+      player.lore = editLoreInput.value.trim();
+      player.wins = Math.max(0, parseInt(editWinsInput.value, 10) || 0);
+      player.games = Math.max(player.wins, parseInt(editGamesInput.value, 10) || 0);
+
+      if (editPhotoFileInput.files && editPhotoFileInput.files[0]) {
+        try {
+          player.photo = await compressImageFile(editPhotoFileInput.files[0]);
+        } catch {}
+      } else if (editPhotoUrlInput.value.trim()) {
+        player.photo = editPhotoUrlInput.value.trim();
+      } else if (draftPhotoData) {
+        player.photo = draftPhotoData;
+      }
+
+      saveAll();
+      renderRoster();
+      renderTeams();
+      openPlayerModal(player.id, false);
+    });
+
     skillInput.addEventListener('input', () => {
-      skillValueLabel.textContent = `${skillInput.value} / 10`;
+      skillValueLabel.textContent = `${Number(skillInput.value).toFixed(1)} / 10`;
     });
 
     function shuffle(arr) {
@@ -817,29 +1413,35 @@
       return copy;
     }
 
-    // Pure Random Split (e.g., 5 players -> 3 in A, 2 in B)
+    function getActivePlayers() {
+      return players.filter(p => p.active !== false);
+    }
+
     function splitRandom() {
-      const shuffled = shuffle(players);
+      const active = getActivePlayers();
+      if (active.length < 2) return;
+      const shuffled = shuffle(active);
       const sizeA = Math.ceil(shuffled.length / 2);
-      groupA = shuffled.slice(0, sizeA);
-      groupB = shuffled.slice(sizeA);
+      groupAIds = shuffled.slice(0, sizeA).map(p => p.id);
+      groupBIds = shuffled.slice(sizeA).map(p => p.id);
       matchRecorded = false;
       renderTeams();
     }
 
-    // Skill-Balanced Split (tries multiple random combinations and picks closest total skill)
     function splitBalanced() {
-      const sizeA = Math.ceil(players.length / 2);
+      const active = getActivePlayers();
+      if (active.length < 2) return;
+      const sizeA = Math.ceil(active.length / 2);
       let bestA = [];
       let bestB = [];
       let smallestDiff = Infinity;
 
-      for (let attempt = 0; attempt < 60; attempt++) {
-        const candidate = shuffle(players);
+      for (let attempt = 0; attempt < 120; attempt++) {
+        const candidate = shuffle(active);
         const candA = candidate.slice(0, sizeA);
         const candB = candidate.slice(sizeA);
-        const sumA = candA.reduce((acc, p) => acc + (Number(p.skill) || 5), 0);
-        const sumB = candB.reduce((acc, p) => acc + (Number(p.skill) || 5), 0);
+        const sumA = candA.reduce((acc, p) => acc + Number(p.skill || 5), 0);
+        const sumB = candB.reduce((acc, p) => acc + Number(p.skill || 5), 0);
         const diff = Math.abs(sumA - sumB);
 
         if (diff < smallestDiff) {
@@ -849,16 +1451,27 @@
         }
       }
 
-      groupA = bestA;
-      groupB = bestB;
+      groupAIds = bestA.map(p => p.id);
+      groupBIds = bestB.map(p => p.id);
       matchRecorded = false;
+      renderTeams();
+    }
+
+    function swapPlayerTeam(playerId) {
+      if (groupAIds.includes(playerId)) {
+        groupAIds = groupAIds.filter(id => id !== playerId);
+        groupBIds.push(playerId);
+      } else if (groupBIds.includes(playerId)) {
+        groupBIds = groupBIds.filter(id => id !== playerId);
+        groupAIds.push(playerId);
+      }
       renderTeams();
     }
 
     function buildMemberCard(p) {
       const card = document.createElement('div');
       card.className = 'member-card';
-      card.addEventListener('click', () => openPlayerModal(p));
+      card.addEventListener('click', () => openPlayerModal(p.id, false));
 
       const top = document.createElement('div');
       top.className = 'member-top';
@@ -867,11 +1480,12 @@
       left.className = 'member-left';
 
       const img = document.createElement('img');
-      img.src = p.photo || makeDefaultAvatar(p.name);
+      img.src = p.photo || makeAvatarSvg(p.name);
       img.alt = p.name;
-      img.onerror = () => { img.src = makeDefaultAvatar(p.name); };
+      img.onerror = () => { img.src = makeAvatarSvg(p.name); };
 
       const info = document.createElement('div');
+      info.style.minWidth = '0';
       const nameEl = document.createElement('div');
       nameEl.className = 'member-name';
       nameEl.textContent = p.name;
@@ -885,12 +1499,28 @@
       left.appendChild(img);
       left.appendChild(info);
 
+      const right = document.createElement('div');
+      right.className = 'member-right';
+
       const skillPill = document.createElement('span');
       skillPill.className = 'skill-pill';
-      skillPill.textContent = `⭐ ${p.skill || 5}`;
+      skillPill.textContent = `⭐ ${Number(p.skill || 5).toFixed(1)}`;
+
+      const swapBtn = document.createElement('button');
+      swapBtn.type = 'button';
+      swapBtn.className = 'btn-mini';
+      swapBtn.title = 'တခြားအဖွဲ့သို့ ပြောင်းရွှေ့မည်';
+      swapBtn.textContent = '⇄';
+      swapBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        swapPlayerTeam(p.id);
+      });
+
+      right.appendChild(skillPill);
+      right.appendChild(swapBtn);
 
       top.appendChild(left);
-      top.appendChild(skillPill);
+      top.appendChild(right);
       card.appendChild(top);
 
       if (p.lore) {
@@ -903,12 +1533,28 @@
       return card;
     }
 
-    function renderTeams() {
-      const sumA = groupA.reduce((s, p) => s + (Number(p.skill) || 5), 0);
-      const sumB = groupB.reduce((s, p) => s + (Number(p.skill) || 5), 0);
+    function getTeamObjects() {
+      const groupA = groupAIds.map(id => players.find(p => p.id === id)).filter(Boolean);
+      const groupB = groupBIds.map(id => players.find(p => p.id === id)).filter(Boolean);
+      return { groupA, groupB };
+    }
 
-      metaA.textContent = `${groupA.length} ဦး • စကေး ${sumA}`;
-      metaB.textContent = `${groupB.length} ဦး • စကေး ${sumB}`;
+    function renderTeams() {
+      const { groupA, groupB } = getTeamObjects();
+      const sumA = groupA.reduce((s, p) => s + Number(p.skill || 5), 0);
+      const sumB = groupB.reduce((s, p) => s + Number(p.skill || 5), 0);
+
+      metaA.textContent = `${groupA.length} ဦး • စကေး ${sumA.toFixed(1)}`;
+      metaB.textContent = `${groupB.length} ဦး • စကေး ${sumB.toFixed(1)}`;
+
+      const totalSkill = sumA + sumB;
+      const pctA = totalSkill > 0 ? Math.round((sumA / totalSkill) * 100) : 50;
+      const pctB = 100 - pctA;
+      meterLabelA.textContent = `Group A: ${sumA.toFixed(1)}`;
+      meterLabelB.textContent = `Group B: ${sumB.toFixed(1)}`;
+      meterDiffLabel.textContent = `Diff: ${Math.abs(sumA - sumB).toFixed(1)}`;
+      meterBarA.style.width = `${pctA}%`;
+      meterBarB.style.width = `${pctB}%`;
 
       listA.innerHTML = '';
       listB.innerHTML = '';
@@ -928,36 +1574,97 @@
     }
 
     function recordMatchWinner(winnerGroup) {
+      const { groupA, groupB } = getTeamObjects();
       if (matchRecorded || (groupA.length === 0 && groupB.length === 0)) return;
       matchRecorded = true;
 
       const winners = winnerGroup === 'A' ? groupA : groupB;
       const losers = winnerGroup === 'A' ? groupB : groupA;
+      const { deltas, summary } = computeMatchRatingDeltas(winners, losers);
 
       winners.forEach(w => {
-        const found = players.find(p => p.id === w.id);
-        if (found) {
-          found.wins = (found.wins || 0) + 1;
-          found.games = (found.games || 0) + 1;
-        }
+        w.wins = (w.wins || 0) + 1;
+        w.games = (w.games || 0) + 1;
       });
-
       losers.forEach(l => {
-        const found = players.find(p => p.id === l.id);
-        if (found) {
-          found.games = (found.games || 0) + 1;
-        }
+        l.games = (l.games || 0) + 1;
       });
+      applyDeltas(deltas, 1);
 
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       matchHistory.unshift({
+        id: crypto.randomUUID(),
         time: timeStr,
         winner: winnerGroup,
+        map: currentMap,
+        teamAIds: groupA.map(p => p.id),
+        teamBIds: groupB.map(p => p.id),
         teamA: groupA.map(p => p.name).join(', '),
-        teamB: groupB.map(p => p.name).join(', ')
+        teamB: groupB.map(p => p.name).join(', '),
+        deltas,
+        deltaSummary: summary
       });
 
-      saveData();
+      saveAll();
+      renderTeams();
+      renderRoster();
+      renderHistory();
+    }
+
+    function flipHistoryWinner(entryId) {
+      const idx = matchHistory.findIndex(h => h.id === entryId);
+      if (idx === -1) return;
+      const item = matchHistory[idx];
+
+      // Revert previous match stats & deltas
+      const prevWinners = item.winner === 'A' ? (item.teamAIds || []) : (item.teamBIds || []);
+      prevWinners.forEach(id => {
+        const p = players.find(x => x.id === id);
+        if (p) p.wins = Math.max(0, (p.wins || 0) - 1);
+      });
+      if (item.deltas) applyDeltas(item.deltas, -1);
+
+      // Flip winner
+      item.winner = item.winner === 'A' ? 'B' : 'A';
+      const newWinObjs = (item.winner === 'A' ? (item.teamAIds || []) : (item.teamBIds || []))
+        .map(id => players.find(p => p.id === id)).filter(Boolean);
+      const newLoseObjs = (item.winner === 'A' ? (item.teamBIds || []) : (item.teamAIds || []))
+        .map(id => players.find(p => p.id === id)).filter(Boolean);
+
+      newWinObjs.forEach(w => { w.wins = (w.wins || 0) + 1; });
+      const { deltas, summary } = computeMatchRatingDeltas(newWinObjs, newLoseObjs);
+      applyDeltas(deltas, 1);
+      item.deltas = deltas;
+      item.deltaSummary = summary;
+
+      saveAll();
+      renderTeams();
+      renderRoster();
+      renderHistory();
+    }
+
+    function deleteHistoryEntry(entryId) {
+      const idx = matchHistory.findIndex(h => h.id === entryId);
+      if (idx === -1) return;
+      const item = matchHistory[idx];
+
+      const allIds = [...new Set([...(item.teamAIds || []), ...(item.teamBIds || [])])];
+      const winIds = item.winner === 'A' ? (item.teamAIds || []) : (item.teamBIds || []);
+
+      allIds.forEach(id => {
+        const p = players.find(x => x.id === id);
+        if (p) {
+          p.games = Math.max(0, (p.games || 0) - 1);
+          if (winIds.includes(id)) {
+            p.wins = Math.max(0, (p.wins || 0) - 1);
+          }
+        }
+      });
+
+      if (item.deltas) applyDeltas(item.deltas, -1);
+      matchHistory.splice(idx, 1);
+
+      saveAll();
       renderTeams();
       renderRoster();
       renderHistory();
@@ -966,74 +1673,155 @@
     function renderHistory() {
       matchHistoryList.innerHTML = '';
       if (matchHistory.length === 0) {
-        matchHistoryList.innerHTML = '<div class="sub" style="font-size: 0.8rem;">ပွဲစဉ် မှတ်တမ်း မရှိသေးပါ</div>';
+        matchHistoryList.innerHTML = '<div class="sub" style="font-size: 0.79rem;">ပွဲစဉ် မှတ်တမ်း မရှိသေးပါ</div>';
         return;
       }
 
-      matchHistory.slice(0, 15).forEach(item => {
+      matchHistory.slice(0, 25).forEach(item => {
         const row = document.createElement('div');
         row.className = 'history-item';
+
         const color = item.winner === 'A' ? 'var(--group-a)' : 'var(--group-b)';
-        row.innerHTML = `
-          <span><strong style="color:${color}">Group ${item.winner} နိုင်</strong> — A: [${item.teamA}] vs B: [${item.teamB}]</span>
-          <span style="color:var(--muted); flex-shrink:0;">${item.time}</span>
-        `;
+        const mapBadge = item.map ? ` • <em>${item.map}</em>` : '';
+        const deltaBadge = item.deltaSummary ? ` <span style="color:var(--accent);">(${item.deltaSummary})</span>` : '';
+
+        const textSpan = document.createElement('span');
+        textSpan.innerHTML = `<strong style="color:${color}">Group ${item.winner} နိုင်</strong>${mapBadge}${deltaBadge} — A: [${item.teamA}] vs B: [${item.teamB}] <span style="color:var(--muted);">(${item.time})</span>`;
+
+        const actions = document.createElement('div');
+        actions.className = 'history-actions';
+
+        if (item.teamAIds && item.teamBIds) {
+          const flipBtn = document.createElement('button');
+          flipBtn.type = 'button';
+          flipBtn.className = 'btn-mini';
+          flipBtn.title = 'အနိုင်အသင်း ပြောင်းရန်';
+          flipBtn.textContent = '⇄ Win';
+          flipBtn.addEventListener('click', () => flipHistoryWinner(item.id));
+          actions.appendChild(flipBtn);
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-danger';
+        delBtn.textContent = '✕';
+        delBtn.title = 'မှတ်တမ်းဖျက်ရန်';
+        delBtn.addEventListener('click', () => deleteHistoryEntry(item.id));
+        actions.appendChild(delBtn);
+
+        row.appendChild(textSpan);
+        row.appendChild(actions);
         matchHistoryList.appendChild(row);
       });
     }
 
     function renderRoster() {
-      totalLabel.textContent = `စုစုပေါင်း ${players.length} ဦး`;
-      const canSplit = players.length >= 2;
+      const activeCount = getActivePlayers().length;
+      totalLabel.textContent = `Online ${activeCount} / ${players.length} ဦး`;
+      const canSplit = activeCount >= 2;
       randomSplitBtn.disabled = !canSplit;
       balancedSplitBtn.disabled = !canSplit;
 
       rosterList.innerHTML = '';
       players.forEach(p => {
+        const isActive = p.active !== false;
         const item = document.createElement('div');
-        item.className = 'roster-item';
+        item.className = `roster-item ${isActive ? '' : 'offline'}`;
 
         const left = document.createElement('div');
         left.className = 'roster-left';
-        left.addEventListener('click', () => openPlayerModal(p));
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'active-check';
+        checkbox.checked = isActive;
+        checkbox.addEventListener('change', () => {
+          p.active = checkbox.checked;
+          if (!p.active) {
+            groupAIds = groupAIds.filter(id => id !== p.id);
+            groupBIds = groupBIds.filter(id => id !== p.id);
+            renderTeams();
+          }
+          saveAll();
+          renderRoster();
+        });
+
+        const profile = document.createElement('div');
+        profile.className = 'roster-profile';
+        profile.addEventListener('click', () => openPlayerModal(p.id, false));
 
         const img = document.createElement('img');
-        img.src = p.photo || makeDefaultAvatar(p.name);
+        img.src = p.photo || makeAvatarSvg(p.name);
         img.alt = p.name;
-        img.onerror = () => { img.src = makeDefaultAvatar(p.name); };
+        img.onerror = () => { img.src = makeAvatarSvg(p.name); };
 
         const info = document.createElement('div');
+        info.style.minWidth = '0';
         const title = document.createElement('div');
         title.className = 'roster-title';
-        title.textContent = `${p.name} (⭐${p.skill || 5})`;
+        title.textContent = `${p.name} (⭐${Number(p.skill || 5).toFixed(1)})`;
 
         const stats = document.createElement('div');
         stats.className = 'roster-stats';
-        stats.textContent = `နိုင်ပွဲ: ${p.wins || 0}/${p.games || 0} • ${p.role || 'Squad'}`;
+        const winRate = p.games > 0 ? Math.round((p.wins / p.games) * 100) : 0;
+        stats.textContent = `W/G: ${p.wins || 0}/${p.games || 0} (${winRate}%) • ${p.role || 'Squad'}`;
 
         info.appendChild(title);
         info.appendChild(stats);
-        left.appendChild(img);
-        left.appendChild(info);
+        profile.appendChild(img);
+        profile.appendChild(info);
+
+        left.appendChild(checkbox);
+        left.appendChild(profile);
+
+        const editQuickBtn = document.createElement('button');
+        editQuickBtn.type = 'button';
+        editQuickBtn.className = 'btn-mini';
+        editQuickBtn.textContent = '✏️';
+        editQuickBtn.title = 'Photo & Lore ပြင်ရန်';
+        editQuickBtn.addEventListener('click', () => openPlayerModal(p.id, true));
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'btn-danger';
-        delBtn.textContent = 'ဖျက်မည်';
+        delBtn.textContent = 'ဖျက်';
         delBtn.addEventListener('click', () => {
           players = players.filter(x => x.id !== p.id);
-          groupA = groupA.filter(x => x.id !== p.id);
-          groupB = groupB.filter(x => x.id !== p.id);
-          saveData();
+          groupAIds = groupAIds.filter(id => id !== p.id);
+          groupBIds = groupBIds.filter(id => id !== p.id);
+          saveAll();
           renderRoster();
           renderTeams();
         });
 
         item.appendChild(left);
+        item.appendChild(editQuickBtn);
         item.appendChild(delBtn);
         rosterList.appendChild(item);
       });
     }
+
+    selectAllBtn.addEventListener('click', () => {
+      players.forEach(p => { p.active = true; });
+      saveAll();
+      renderRoster();
+    });
+
+    deselectAllBtn.addEventListener('click', () => {
+      players.forEach(p => { p.active = false; });
+      groupAIds = [];
+      groupBIds = [];
+      saveAll();
+      renderRoster();
+      renderTeams();
+    });
+
+    randomMapBtn.addEventListener('click', () => {
+      const next = COD_MAPS[Math.floor(Math.random() * COD_MAPS.length)];
+      currentMap = next;
+      selectedMapText.textContent = next;
+      selectedMapText.style.color = 'var(--accent)';
+    });
 
     addForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1042,17 +1830,15 @@
 
       const role = roleInput.value.trim();
       const weapon = weaponInput.value.trim();
-      const skill = Number(skillInput.value) || 5;
+      const skill = clampRating(skillInput.value);
       const lore = loreInput.value.trim();
       const url = photoUrlInput.value.trim();
-      let photo = makeDefaultAvatar(name);
+      let photo = makeAvatarSvg(name, PRESET_THEMES[players.length % PRESET_THEMES.length]);
 
       if (photoFileInput.files && photoFileInput.files[0]) {
         try {
           photo = await compressImageFile(photoFileInput.files[0]);
-        } catch {
-          photo = makeDefaultAvatar(name);
-        }
+        } catch {}
       } else if (url) {
         photo = url;
       }
@@ -1066,15 +1852,16 @@
         lore,
         photo,
         wins: 0,
-        games: 0
+        games: 0,
+        active: true
       });
 
-      saveData();
+      saveAll();
       nameInput.value = '';
       roleInput.value = '';
       weaponInput.value = '';
       skillInput.value = '5';
-      skillValueLabel.textContent = '5 / 10';
+      skillValueLabel.textContent = '5.0 / 10';
       loreInput.value = '';
       photoUrlInput.value = '';
       photoFileInput.value = '';
@@ -1082,27 +1869,70 @@
     });
 
     copyResultBtn.addEventListener('click', async () => {
+      const { groupA, groupB } = getTeamObjects();
       if (groupA.length === 0 && groupB.length === 0) return;
-      const textA = groupA.map(p => `• ${p.name} (⭐${p.skill})`).join('\n');
-      const textB = groupB.map(p => `• ${p.name} (⭐${p.skill})`).join('\n');
-      const summary = `🎮 COD Private Room အဖွဲ့ခွဲရလဒ်\n\n🔵 GROUP A (${groupA.length} ဦး):\n${textA}\n\n🔴 GROUP B (${groupB.length} ဦး):\n${textB}`;
+
+      const textA = groupA.map(p => `• ${p.name} (⭐${Number(p.skill || 5).toFixed(1)})`).join('\n');
+      const textB = groupB.map(p => `• ${p.name} (⭐${Number(p.skill || 5).toFixed(1)})`).join('\n');
+      const mapLine = currentMap ? `🗺️ Map: ${currentMap}\n\n` : '';
+      const summary = `🎮 COD Private Room Squad\n${mapLine}🔵 GROUP A (${groupA.length}):\n${textA}\n\n🔴 GROUP B (${groupB.length}):\n${textB}`;
 
       try {
         await navigator.clipboard.writeText(summary);
-        copyResultBtn.textContent = '✅ Copy ကူးပြီးပါပြီ';
+        copyResultBtn.textContent = '✅ Copied!';
         setTimeout(() => {
-          copyResultBtn.textContent = '📋 Chat ပို့ရန် Copy ကူးမည်';
-        }, 1800);
+          copyResultBtn.textContent = '📋 Copy Squad';
+        }, 1600);
       } catch {
         alert(summary);
       }
     });
 
+    exportBtn.addEventListener('click', () => {
+      const data = JSON.stringify({ players, matchHistory, settings }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cod-squad-v4-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    importBtn.addEventListener('click', () => importFileInput.click());
+    importFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.players)) {
+            players = parsed.players.map(p => ({ active: true, ...p }));
+            matchHistory = Array.isArray(parsed.matchHistory) ? parsed.matchHistory : [];
+            if (parsed.settings) settings = { ...settings, ...parsed.settings };
+            groupAIds = [];
+            groupBIds = [];
+            saveAll();
+            updateAutoRatingUI();
+            renderRoster();
+            renderTeams();
+            renderHistory();
+            alert('Backup ပြန်ထည့်ပြီးပါပြီ!');
+          }
+        } catch {
+          alert('ဖိုင်ပုံစံ မှားယွင်းနေပါသည်။');
+        }
+      };
+      reader.readAsText(file);
+      importFileInput.value = '';
+    });
+
     randomSplitBtn.addEventListener('click', splitRandom);
     balancedSplitBtn.addEventListener('click', splitBalanced);
     clearTeamsBtn.addEventListener('click', () => {
-      groupA = [];
-      groupB = [];
+      groupAIds = [];
+      groupBIds = [];
       matchRecorded = false;
       renderTeams();
     });
@@ -1112,10 +1942,11 @@
 
     clearHistoryBtn.addEventListener('click', () => {
       matchHistory = [];
-      saveData();
+      saveAll();
       renderHistory();
     });
 
+    updateAutoRatingUI();
     renderRoster();
     renderTeams();
     renderHistory();
